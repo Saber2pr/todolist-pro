@@ -1,0 +1,1769 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Todolist TreeView</title>
+<link>https://docs.aicupa.com/</link>
+<description>TodoList TreeView Editor. Check your todo list with a TreeView</description>
+<language>en</language>
+<atom:link href="https://docs.aicupa.com/feed.xml" rel="self" type="application/rss+xml" />
+<lastBuildDate>Wed, 25 Nov 2026 07:50:13 GMT</lastBuildDate>
+<item>
+<title>Why todo lists still matter in the age of ai</title>
+<link>https://docs.aicupa.com/blog/1613233789/3219809218/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/blog/1613233789/3219809218/</guid>
+<description>&lt;h2 id=&quot;whywestillneedatodolistintheageofai&quot;&gt;Why We Still Need a Todo List in the Age of AI&lt;/h2&gt;
+&lt;p&gt;Open your laptop and the day is already waiting for you: a customer issue, a feature request, a report due soon, an idea you had on the way to work. An AI agent can investigate the issue, draft the report, write code, and check its own work. If so much of the doing can be delegated, why keep a todo list at all?&lt;/p&gt;
+&lt;p&gt;Because getting things done was never the whole problem. The harder question is which things deserve to be done.&lt;/p&gt;
+&lt;p&gt;An agent can help answer that question, but it cannot own the consequences of the answer. It does not know, without your judgment, which customer promise you must protect, which project will make a real difference, or which exciting idea can wait. More execution capacity makes those choices more important, not less.&lt;/p&gt;
+&lt;h3 id=&quot;afasterenginestillneedsadirection&quot;&gt;A faster engine still needs a direction&lt;/h3&gt;
+&lt;p&gt;Imagine three requests arriving at once: fix a problem affecting customers, prepare a report that shows the value of your team's work, and explore a promising new feature. Hand all three to agents as an undifferentiated pile, and you may get three polished results. You may also find that the feature proposal is ready while the customer problem is still unresolved.&lt;/p&gt;
+&lt;p&gt;Polish is not priority. Speed is not direction.&lt;/p&gt;
+&lt;p&gt;This is where the work before execution matters. Mark the customer issue as a P0 boundary that cannot slip. Make room for the report because it communicates value that might otherwise go unseen. Put the feature idea in a pool until there is a reason to pursue it. Some tasks should be deferred; some should be dropped altogether. A todo list is useful not because it can hold everything, but because it gives you a place to make those distinctions visible.&lt;/p&gt;
+&lt;h3 id=&quot;turnintentionsintoworkanagentcanactuallydo&quot;&gt;Turn intentions into work an agent can actually do&lt;/h3&gt;
+&lt;p&gt;“Make the project better” is an intention, not a task. Before handing it off, someone has to decide what outcome counts as better, what depends on what, how the result will be checked, and when the agent should stop and ask for help.&lt;/p&gt;
+&lt;p&gt;Once those boundaries are clear, an agent can do what it is good at: act, inspect the result, adjust, and try again. Whether you call that loop PDCA or ReAct, the execution can move quickly. The human role is to keep judging whether the goal still matters and whether the risks are acceptable.&lt;/p&gt;
+&lt;p&gt;A task tree makes this handoff easier than a flat pile of reminders. A goal can contain the decisions, smaller actions, and checks that belong to it, without treating them as equally important. In aicupa, you can mark the work that needs your focus, attach the links or files an agent will need, hand over a task or its subtasks, and follow their progress through task status. The tool carries the context; you keep the judgment.&lt;/p&gt;
+&lt;h3 id=&quot;letyourmindthinknotremember&quot;&gt;Let your mind think, not remember&lt;/h3&gt;
+&lt;p&gt;Without a trusted place for commitments, the mind keeps running a quiet background process: &lt;em&gt;Don't forget that other thing.&lt;/em&gt; It is a poor use of attention. Recording what is in progress, what is blocked, and why something was deferred frees you from rehearsing the list all day.&lt;/p&gt;
+&lt;p&gt;The AI-era todo list should not be an ever-growing inventory of chores. It should be a boundary between incoming noise and deliberate work. It helps you decide what to protect, what to pursue, and what to leave alone. The agent can take the heavy lifting from there.&lt;/p&gt;
+&lt;p&gt;AI may be the engine. The steering wheel still belongs in human hands.&lt;/p&gt;</description>
+<category>blog</category>
+<pubDate>Wed, 25 Nov 2026 07:50:13 GMT</pubDate>
+</item>
+<item>
+<title>Aiagent board</title>
+<link>https://docs.aicupa.com/posts/287994228/3102261127/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/3102261127/</guid>
+<description>&lt;h3 id=&quot;introduction&quot;&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;The Docker-deployed web board is a &lt;strong&gt;read-only board maintained by an AI agent&lt;/strong&gt; — perfect for weekly plans, project boards, and progress dashboards that your agent keeps up to date while you just check them in a browser.&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Your AI agent manages the board; you just watch it.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;The board exposes a plain HTTP JSON API, so an agent (Claude Code, Codex, or any script) can read and write the todo tree directly — no app, no manual editing.&lt;/p&gt;
+&lt;h3 id=&quot;step1deploytheboarddocker&quot;&gt;Step 1: Deploy the Board (Docker)&lt;/h3&gt;
+&lt;pre&gt;&lt;code class=&quot;bash language-bash&quot;&gt;docker pull saber2pr/todolist-app:master
+docker run -d -p 3000:3000 saber2pr/todolist-app:master
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then confirm the board is up at &lt;code&gt;http://&amp;lt;board-host&amp;gt;:3000/&lt;/code&gt;. See the &lt;a href=&quot;https://docs.aicupa.com/posts/287994228/2832432038/&quot;&gt;DockerDeploy guide&lt;/a&gt; for details.&lt;/p&gt;
+&lt;h3 id=&quot;step2installtheskill&quot;&gt;Step 2: Install the Skill&lt;/h3&gt;
+&lt;p&gt;Give your AI agent the Todolist knowledge so it knows the &lt;code&gt;.todo&lt;/code&gt; format, the board API, and the pitfalls (second-vs-millisecond timestamps, full-snapshot writes, &lt;code&gt;eventId&lt;/code&gt; ordering):&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;bash language-bash&quot;&gt;npx skills add https://github.com/aicupa/skills
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This installs the &lt;code&gt;todolist-knowledge&lt;/code&gt; skill, which covers the file format, the board's &lt;code&gt;/api&lt;/code&gt; events (&lt;code&gt;Store&lt;/code&gt; / &lt;code&gt;GetStore&lt;/code&gt; / &lt;code&gt;saveConfig&lt;/code&gt;), calendar scheduling, monthly milestone tags, and weekly board maintenance workflows.&lt;/p&gt;
+&lt;h3 id=&quot;step3tellyouraitheboardaddress&quot;&gt;Step 3: Tell Your AI the Board Address&lt;/h3&gt;
+&lt;p&gt;In your agent chat, say something like:&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;My todo web board is at &lt;code&gt;http://board.local:3000&lt;/code&gt;, uid &lt;code&gt;data&lt;/code&gt;, file &lt;code&gt;2026/W38.todo&lt;/code&gt;. Keep it in sync with my weekly plan.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;From then on the agent can manage the board end to end:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Read&lt;/strong&gt; the current tree: POST &lt;code&gt;{&quot;service&quot;:&quot;GetStore&quot;,&quot;params&quot;:{&quot;key&quot;:&quot;todotree&quot;,&quot;path&quot;:&quot;&amp;lt;file&amp;gt;&quot;}}&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Write&lt;/strong&gt; the whole store back: POST a &lt;code&gt;Store&lt;/code&gt; event with the full todotree snapshot and &lt;code&gt;eventId&lt;/code&gt; set to the store's &lt;code&gt;version&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Create a new period file&lt;/strong&gt; (e.g. next week's board): &lt;code&gt;Store&lt;/code&gt; to a new &lt;code&gt;file&lt;/code&gt; path — the board auto-creates it and switches &lt;code&gt;currentKey&lt;/code&gt; to it&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The skill's &lt;code&gt;webhook-sync&lt;/code&gt; reference has the exact request shapes and a round-trip recipe.&lt;/p&gt;
+&lt;h3 id=&quot;tips&quot;&gt;Tips&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Keep the &lt;code&gt;.todo&lt;/code&gt; files in a git repo when possible — you get history, and human + agent can collaborate on the same board (pull before editing, push after).&lt;/li&gt;
+&lt;li&gt;The bottom bar of a Docker web board shows a &lt;strong&gt;For AI Agent&lt;/strong&gt; link pointing to this guide.&lt;/li&gt;
+&lt;/ul&gt;</description>
+<category>posts</category>
+<pubDate>Mon, 21 Sep 2026 04:08:55 GMT</pubDate>
+</item>
+<item>
+<title>Webhook</title>
+<link>https://docs.aicupa.com/posts/287994228/1170812618/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/1170812618/</guid>
+<description>&lt;h3 id=&quot;supportedplatforms&quot;&gt;Supported Platforms&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Web App&lt;/th&gt;
+&lt;th&gt;Desktop App&lt;/th&gt;
+&lt;th&gt;VS Code Extension&lt;/th&gt;
+&lt;th&gt;github.dev&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&quot;introduction&quot;&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;Webhook lets your Todolist app automatically send updates to an external service whenever you edit your tasks. This is useful for syncing data to a self-hosted web version or integrating with other tools.&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Auto-sync your changes to external services!&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;howtosetup&quot;&gt;How to Set Up&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;p&gt;Open &lt;strong&gt;Settings&lt;/strong&gt; in the app.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;Find the &lt;strong&gt;Webhook&lt;/strong&gt; field and enter your target URL. For example:&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+&lt;li&gt;If you deployed the web app via Docker at &lt;code&gt;http://localhost:3000&lt;/code&gt;, enter:
+ &lt;code&gt;
+ http://localhost:3000/api
+&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol&gt;
+&lt;li&gt;Save the settings.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&quot;howitworks&quot;&gt;How It Works&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;After you set a Webhook URL, every time you edit, add, or complete a task, the app automatically sends the updated data to that URL.&lt;/li&gt;
+&lt;li&gt;No manual action needed — it happens in the background.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;commonusecasedockerwebsync&quot;&gt;Common Use Case: Docker Web Sync&lt;/h3&gt;
+&lt;p&gt;If you deployed Todolist as a web app using Docker (see &lt;a href=&quot;https://docs.aicupa.com/posts/287994228/2832432038/&quot;&gt;Docker Deploy&lt;/a&gt;), you can use Webhook to keep the web version in sync with your desktop or VS Code edits:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Deploy the web app: &lt;code&gt;docker run -d -p 3000:3000 saber2pr/todolist-app:master&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Set Webhook URL to &lt;code&gt;http://localhost:3000/api&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Edit tasks in VS Code or the Desktop App — the web version updates automatically&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&quot;tips&quot;&gt;Tips&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The Webhook URL must be a valid HTTP/HTTPS endpoint.&lt;/li&gt;
+&lt;/ul&gt;</description>
+<category>posts</category>
+<pubDate>Thu, 25 Jun 2026 02:54:50 GMT</pubDate>
+</item>
+<item>
+<title>Backup version history</title>
+<link>https://docs.aicupa.com/posts/287994228/1498034918/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/1498034918/</guid>
+<description>&lt;h3 id=&quot;supportedplatforms&quot;&gt;Supported Platforms&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Web App&lt;/th&gt;
+&lt;th&gt;Desktop App&lt;/th&gt;
+&lt;th&gt;VS Code Extension&lt;/th&gt;
+&lt;th&gt;github.dev&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&quot;introduction&quot;&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;Todolist automatically saves a version of your file every time you make an edit. You can browse your full edit history, compare changes, and restore any previous version with one click.&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Never lose your work — every edit is saved!&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;howtouse&quot;&gt;How to Use&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;p&gt;Open your todo file, then go to &lt;strong&gt;Settings &amp;gt; Backup&lt;/strong&gt; to see all saved versions.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;Each version is listed with a timestamp (date and time), so you can find exactly when a change was made.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;Click on any version to preview it.&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&quot;comparingversions&quot;&gt;Comparing Versions&lt;/h3&gt;
+&lt;p&gt;When you select a version, the app shows a &lt;strong&gt;side-by-side diff view&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Left side&lt;/strong&gt;: your current file&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Right side&lt;/strong&gt;: the selected backup version&lt;/li&gt;
+&lt;li&gt;Lines highlighted in &lt;strong&gt;green&lt;/strong&gt; are additions, &lt;strong&gt;red&lt;/strong&gt; are removals&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This makes it easy to see exactly what changed.&lt;/p&gt;
+&lt;h3 id=&quot;restoringaversion&quot;&gt;Restoring a Version&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Find the version you want to go back to.&lt;/li&gt;
+&lt;li&gt;Click the &lt;strong&gt;Undo&lt;/strong&gt; (↩) icon next to that version.&lt;/li&gt;
+&lt;li&gt;Confirm the restore — your file will be reverted to that version.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&quot;managingbackups&quot;&gt;Managing Backups&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The app shows the total backup size (in MB) at the top.&lt;/li&gt;
+&lt;li&gt;If backups grow too large, you can use &lt;strong&gt;Clear Backup&lt;/strong&gt; to free up space.&lt;/li&gt;
+&lt;li&gt;Backups are stored locally on your computer for fast access.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;tips&quot;&gt;Tips&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Backups are created automatically — no need to manually save.&lt;/li&gt;
+&lt;li&gt;Use the diff view to quickly find when a task was added or removed.&lt;/li&gt;
+&lt;li&gt;This feature is available for &lt;strong&gt;Pro&lt;/strong&gt; users.&lt;/li&gt;
+&lt;/ul&gt;</description>
+<category>posts</category>
+<pubDate>Thu, 25 Jun 2026 02:54:50 GMT</pubDate>
+</item>
+<item>
+<title>Play mode</title>
+<link>https://docs.aicupa.com/posts/287994228/1573151734/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/1573151734/</guid>
+<description>&lt;h3 id=&quot;supportedplatforms&quot;&gt;Supported Platforms&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Web App&lt;/th&gt;
+&lt;th&gt;Desktop App&lt;/th&gt;
+&lt;th&gt;VS Code Extension&lt;/th&gt;
+&lt;th&gt;github.dev&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&quot;introduction&quot;&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;Play Mode displays your tasks one at a time with a typing animation, like a presentation or flashcard experience. It's great for focused review, daily standup, or studying your task list item by item.&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Review your tasks one by one — focus on what matters!&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;howtouse&quot;&gt;How to Use&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;p&gt;Open your todo file and enter &lt;strong&gt;Play Mode&lt;/strong&gt; from the toolbar.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;The first task will appear with a character-by-character typing animation.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;Press any of the following to move to the next task:&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Space&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Enter&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Right Arrow&lt;/strong&gt; or &lt;strong&gt;Down Arrow&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;Or simply &lt;strong&gt;click&lt;/strong&gt; anywhere on the screen&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol&gt;
+&lt;li&gt;A progress bar at the top shows how far through the list you are.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&quot;customization&quot;&gt;Customization&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Font Size&lt;/strong&gt;: You can adjust the display font size in settings (&lt;code&gt;playFontSize&lt;/code&gt;) to make text larger or smaller for readability.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;usecases&quot;&gt;Use Cases&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Daily review&lt;/strong&gt;: Go through today's tasks one by one each morning.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Presentations&lt;/strong&gt;: Walk through a project plan in meetings.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Study mode&lt;/strong&gt;: Review learning items like flashcards.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Focus&lt;/strong&gt;: Avoid getting overwhelmed by a long list — see only one task at a time.&lt;/li&gt;
+&lt;/ul&gt;</description>
+<category>posts</category>
+<pubDate>Thu, 25 Jun 2026 02:54:50 GMT</pubDate>
+</item>
+<item>
+<title>Mcpserver</title>
+<link>https://docs.aicupa.com/posts/287994228/2702224676/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/2702224676/</guid>
+<description>&lt;h3 id=&quot;supportedplatforms&quot;&gt;Supported Platforms&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Web App&lt;/th&gt;
+&lt;th&gt;Desktop App&lt;/th&gt;
+&lt;th&gt;VS Code Extension&lt;/th&gt;
+&lt;th&gt;github.dev&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;The Desktop App auto-configures the MCP server for VS Code and Cursor on your machine, so your AI coding assistant can access &lt;code&gt;.todo&lt;/code&gt; files even outside the app.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;introduction&quot;&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;Todolist includes a built-in MCP (Model Context Protocol) server that connects your todo files with AI coding assistants like &lt;strong&gt;Claude Code&lt;/strong&gt; and &lt;strong&gt;Cursor&lt;/strong&gt;. Once set up, your AI assistant can read and understand your &lt;code&gt;.todo&lt;/code&gt; files directly.&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Let your AI coding assistant work with your todo files!&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;install&quot;&gt;Install&lt;/h3&gt;
+&lt;p&gt;Run the following command in your terminal:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;bash language-bash&quot;&gt;npx skills add https://github.com/aicupa/skills
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This automatically configures the MCP server for both VS Code and Cursor.&lt;/p&gt;
+&lt;h3 id=&quot;whatcantheaido&quot;&gt;What Can the AI Do?&lt;/h3&gt;
+&lt;p&gt;After installation, your AI assistant gains the ability to:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;List&lt;/strong&gt; all &lt;code&gt;.todo&lt;/code&gt; files in your workspace&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Read&lt;/strong&gt; the content of any &lt;code&gt;.todo&lt;/code&gt; file&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Understand&lt;/strong&gt; the todolist file format and structure&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;usageexamples&quot;&gt;Usage Examples&lt;/h3&gt;
+&lt;p&gt;Just ask your AI assistant naturally:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&quot;Show me all my todo files&quot;&lt;/li&gt;
+&lt;li&gt;&quot;What tasks are left in my project.todo?&quot;&lt;/li&gt;
+&lt;li&gt;&quot;Create a new &lt;code&gt;.todo&lt;/code&gt; file with a project plan&quot;&lt;/li&gt;
+&lt;li&gt;&quot;Build a plugin that shows overdue tasks&quot;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;supportedassistants&quot;&gt;Supported Assistants&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Claude Code&lt;/strong&gt; — configured via &lt;code&gt;~/.vscode/mcp.json&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cursor&lt;/strong&gt; — configured via &lt;code&gt;~/.cursor/mcp.json&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Any other MCP-compatible AI assistant&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;desktopapp&quot;&gt;Desktop App&lt;/h3&gt;
+&lt;p&gt;If you're using the &lt;strong&gt;Desktop App&lt;/strong&gt;, the MCP server is set up automatically on first launch — no extra steps needed.&lt;/p&gt;</description>
+<category>posts</category>
+<pubDate>Thu, 25 Jun 2026 02:54:50 GMT</pubDate>
+</item>
+<item>
+<title>Script automation</title>
+<link>https://docs.aicupa.com/posts/287994228/3541821642/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/3541821642/</guid>
+<description>&lt;h3 id=&quot;supportedplatforms&quot;&gt;Supported Platforms&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Web App&lt;/th&gt;
+&lt;th&gt;Desktop App&lt;/th&gt;
+&lt;th&gt;VS Code Extension&lt;/th&gt;
+&lt;th&gt;github.dev&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&quot;introduction&quot;&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;The Script system lets you create and run custom commands or scripts directly from within the app. You can set up frequently used commands, bind them to tasks, and execute them in the built-in terminal.&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Automate repetitive tasks with custom scripts!&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;howtouse&quot;&gt;How to Use&lt;/h3&gt;
+&lt;h4 id=&quot;creatingascript&quot;&gt;Creating a Script&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;p&gt;Open the &lt;strong&gt;Scripts&lt;/strong&gt; page from the toolbar.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;Click &lt;strong&gt;Add&lt;/strong&gt; to create a new script.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;Fill in the form:&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Type&lt;/strong&gt;: Choose &lt;strong&gt;File&lt;/strong&gt; (run a script file) or &lt;strong&gt;CLI&lt;/strong&gt; (run a command)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Path / Command&lt;/strong&gt;: The file path to your script, or the command to run&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Description&lt;/strong&gt;: A short note to remind you what this script does&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Auto Close&lt;/strong&gt;: Toggle on if you want the terminal to close after the script finishes&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol&gt;
+&lt;li&gt;Click &lt;strong&gt;Save&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h4 id=&quot;runningascript&quot;&gt;Running a Script&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;p&gt;In the Scripts page, find the script you want to run.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;Click the &lt;strong&gt;Run&lt;/strong&gt; button — the built-in terminal will open and execute your script.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;You can see the output in real time in the terminal.&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&quot;examples&quot;&gt;Examples&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Type&lt;/th&gt;
+&lt;th&gt;Path / Command&lt;/th&gt;
+&lt;th&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;CLI&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;npm run build&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Build the project&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;CLI&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;git status&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Check git status&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;File&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;./scripts/deploy.sh&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Deploy to production&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;CLI&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;python report.py&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Generate weekly report&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&quot;tips&quot;&gt;Tips&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Scripts are saved to your workspace, so they persist between sessions.&lt;/li&gt;
+&lt;li&gt;Use &lt;strong&gt;CLI&lt;/strong&gt; type for quick one-liner commands, and &lt;strong&gt;File&lt;/strong&gt; type for complex multi-step scripts.&lt;/li&gt;
+&lt;li&gt;The terminal stays open after execution so you can review the output or run follow-up commands.&lt;/li&gt;
+&lt;/ul&gt;</description>
+<category>posts</category>
+<pubDate>Thu, 25 Jun 2026 02:54:50 GMT</pubDate>
+</item>
+<item>
+<title>Agent chat</title>
+<link>https://docs.aicupa.com/posts/287994228/4127679399/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/4127679399/</guid>
+<description>&lt;h3 id=&quot;supportedplatforms&quot;&gt;Supported Platforms&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Web App&lt;/th&gt;
+&lt;th&gt;Desktop App&lt;/th&gt;
+&lt;th&gt;VS Code Extension&lt;/th&gt;
+&lt;th&gt;github.dev&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&quot;introduction&quot;&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;Agent Chat is a built-in AI assistant that helps you manage your todo list through conversation. You can tell it what you want to do in natural language, and it will directly create, modify, or reorganize your tasks for you.&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Chat with AI to manage your tasks!&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;howtouse&quot;&gt;How to Use&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;p&gt;Click the &lt;strong&gt;Agent&lt;/strong&gt; button (💬) in the toolbar to open the chat panel.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;Type your request in the input box. For example:&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+&lt;li&gt;&quot;Help me plan a weekend trip&quot;&lt;/li&gt;
+&lt;li&gt;&quot;Break down this project into smaller tasks&quot;&lt;/li&gt;
+&lt;li&gt;&quot;Mark all the design tasks as done&quot;&lt;/li&gt;
+&lt;li&gt;&quot;Reorganize my tasks by priority&quot;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol&gt;
+&lt;li&gt;Press &lt;strong&gt;Enter&lt;/strong&gt; to send. The AI will respond and update your todo list automatically.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&quot;features&quot;&gt;Features&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Natural language&lt;/strong&gt;: Just describe what you want in plain words — no commands to memorize.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Real-time updates&lt;/strong&gt;: Watch your todo list change as the AI works — tasks appear and update live.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Multi-language&lt;/strong&gt;: The AI responds in the same language as your app (English, 中文, 日本語, etc.).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Multi-turn conversation&lt;/strong&gt;: Ask follow-up questions or refine your request — the AI remembers the context.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;tips&quot;&gt;Tips&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Be specific about what you want. &quot;Add 5 sub-tasks for learning React&quot; works better than &quot;help me learn React&quot;.&lt;/li&gt;
+&lt;li&gt;You can ask the AI to restructure existing tasks, not just create new ones.&lt;/li&gt;
+&lt;li&gt;The chat panel can be closed and reopened without losing your conversation.&lt;/li&gt;
+&lt;/ul&gt;</description>
+<category>posts</category>
+<pubDate>Thu, 25 Jun 2026 02:54:50 GMT</pubDate>
+</item>
+<item>
+<title>Daily planning</title>
+<link>https://docs.aicupa.com/posts/287994228/892905180/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/892905180/</guid>
+<description>&lt;h3 id=&quot;supportedplatforms&quot;&gt;Supported Platforms&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Web App&lt;/th&gt;
+&lt;th&gt;Desktop App&lt;/th&gt;
+&lt;th&gt;VS Code Extension&lt;/th&gt;
+&lt;th&gt;github.dev&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&quot;introduction&quot;&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;Daily Planning helps you track your work time and review daily productivity. It records when you start and stop working each day, calculates your work duration, and shows averages over time.&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Track your daily work hours and build better habits!&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;howtouse&quot;&gt;How to Use&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;p&gt;Open the &lt;strong&gt;Daily Planning&lt;/strong&gt; page from the navigation menu.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;You'll see a table showing your daily work records:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Date&lt;/th&gt;
+&lt;th&gt;Start Time&lt;/th&gt;
+&lt;th&gt;End Time&lt;/th&gt;
+&lt;th&gt;Duration&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;2025-03-15&lt;/td&gt;
+&lt;td&gt;09:00&lt;/td&gt;
+&lt;td&gt;18:30&lt;/td&gt;
+&lt;td&gt;9h 30m&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2025-03-14&lt;/td&gt;
+&lt;td&gt;09:15&lt;/td&gt;
+&lt;td&gt;18:00&lt;/td&gt;
+&lt;td&gt;8h 45m&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;At the top, you'll see average statistics:&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Avg Last 7 Days&lt;/strong&gt; — your recent weekly average&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Avg Last 30 Days&lt;/strong&gt; — your monthly average&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Avg Total&lt;/strong&gt; — your overall average&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;settingworkhours&quot;&gt;Setting Work Hours&lt;/h3&gt;
+&lt;p&gt;In &lt;strong&gt;Settings&lt;/strong&gt;, you can configure your expected daily work hours (e.g., 9.5 hours). The app will then show:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Elapsed time&lt;/strong&gt; — how long you've been working today&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Remaining time&lt;/strong&gt; — how much is left in your workday&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Overtime&lt;/strong&gt; — if you've exceeded your target&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;tips&quot;&gt;Tips&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Work time is recorded automatically based on when you first open and last use the app each day.&lt;/li&gt;
+&lt;li&gt;Use the averages to spot trends — are you working longer hours recently?&lt;/li&gt;
+&lt;li&gt;Click the &lt;strong&gt;Refresh&lt;/strong&gt; button to update the current day's data.&lt;/li&gt;
+&lt;/ul&gt;</description>
+<category>posts</category>
+<pubDate>Thu, 25 Jun 2026 02:54:50 GMT</pubDate>
+</item>
+<item>
+<title>Plugin</title>
+<link>https://docs.aicupa.com/posts/287994228/4005700258/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/4005700258/</guid>
+<description>&lt;h3 id=&quot;pluginsystem&quot;&gt;Plugin System&lt;/h3&gt;
+&lt;p&gt;The desktop app supports a plugin system that allows you to extend functionality via npm packages or local directories. Plugins can provide both a frontend view (rendered in an iframe) and a backend service (Node.js code with access to internal APIs).&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Plugin system is available in the &lt;strong&gt;Desktop App&lt;/strong&gt; 、&lt;strong&gt;Vscode Extension&lt;/strong&gt;.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;aiskillforclaudecodecursoretc&quot;&gt;AI Skill (for Claude Code / Cursor / etc.)&lt;/h2&gt;
+&lt;p&gt;The todolist-app repo includes a built-in &lt;strong&gt;skill&lt;/strong&gt; that packages all todolist knowledge (file format, plugin system, plugin API, view protocol) for AI coding assistants. Once installed, your AI assistant understands how to work with &lt;code&gt;.todo&lt;/code&gt; files and build plugins.&lt;/p&gt;
+&lt;h3 id=&quot;install&quot;&gt;Install&lt;/h3&gt;
+&lt;pre&gt;&lt;code class=&quot;bash language-bash&quot;&gt;npx skills add https://github.com/aicupa/skills
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;whatsincluded&quot;&gt;What's Included&lt;/h3&gt;
+&lt;p&gt;The skill provides:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;.todo&lt;/code&gt; file format&lt;/strong&gt; — complete structure reference (&lt;code&gt;todotree&lt;/code&gt; wrapper, tree nodes, todo items, tags, timelines)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugin system&lt;/strong&gt; — directory structure, &lt;code&gt;package.json&lt;/code&gt; fields, &lt;code&gt;pluginContributes&lt;/code&gt; (contextMenus, events, views.head)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugin API&lt;/strong&gt; — all &lt;code&gt;api.*&lt;/code&gt; methods (&lt;code&gt;getTree&lt;/code&gt;, &lt;code&gt;store&lt;/code&gt;, &lt;code&gt;reload&lt;/code&gt;, &lt;code&gt;clipboard&lt;/code&gt;, &lt;code&gt;readFile&lt;/code&gt;, etc.)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;View protocol&lt;/strong&gt; — &lt;code&gt;postMessage&lt;/code&gt; message types (&lt;code&gt;plugin-call&lt;/code&gt;, &lt;code&gt;plugin-result&lt;/code&gt;, &lt;code&gt;plugin-init&lt;/code&gt;, &lt;code&gt;plugin-tree-update&lt;/code&gt;, &lt;code&gt;plugin-request-tree&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Best practices&lt;/strong&gt; — timeout handling, localStorage fallback, theme adaptation, auto-height for head views&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;usage&quot;&gt;Usage&lt;/h3&gt;
+&lt;p&gt;After installing the skill, just ask your AI assistant to work with todolist files or plugins — it will automatically use the skill's knowledge. For example:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&quot;Create a new &lt;code&gt;.todo&lt;/code&gt; file with a project structure&quot;&lt;/li&gt;
+&lt;li&gt;&quot;Build a plugin that shows overdue tasks&quot;&lt;/li&gt;
+&lt;li&gt;&quot;Add a context menu item to my plugin&quot;&lt;/li&gt;
+&lt;li&gt;&quot;Create a head view that displays task statistics&quot;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;pluginstructure&quot;&gt;Plugin Structure&lt;/h2&gt;
+&lt;p&gt;A plugin is a directory with a &lt;code&gt;package.json&lt;/code&gt;:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;my-plugin/
+  package.json
+  view/
+    index.html
+  service/
+    index.js
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;packagejson&quot;&gt;package.json&lt;/h3&gt;
+&lt;pre&gt;&lt;code class=&quot;json language-json&quot;&gt;{
+  &quot;name&quot;: &quot;@aicupa/plugin-my-plugin&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;My plugin description&quot;,
+  &quot;view&quot;: &quot;./view&quot;,
+  &quot;main&quot;: &quot;./service&quot;,
+  &quot;viewSize&quot;: {
+    &quot;width&quot;: 800,
+    &quot;height&quot;: 600
+  },
+  &quot;pluginContributes&quot;: {
+    &quot;contextMenus&quot;: [
+      {
+        &quot;title&quot;: &quot;My Action&quot;,
+        &quot;title_zh&quot;: &quot;我的操作&quot;,
+        &quot;command&quot;: &quot;myServiceMethod&quot;
+      }
+    ],
+    &quot;events&quot;: {
+      &quot;paste&quot;: {
+        &quot;check&quot;: &quot;hasPendingData&quot;,
+        &quot;handler&quot;: &quot;onPaste&quot;
+      }
+    }
+  },
+  &quot;dependencies&quot;: {
+    &quot;@aicupa/api&quot;: &quot;^1.0.1&quot;
+  }
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Field&lt;/th&gt;
+&lt;th&gt;Required&lt;/th&gt;
+&lt;th&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;name&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;td&gt;Plugin name, recommended prefix &lt;code&gt;@aicupa/plugin-&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;version&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;td&gt;Semver version&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;description&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;No&lt;/td&gt;
+&lt;td&gt;Short description&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;view&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;No&lt;/td&gt;
+&lt;td&gt;Path to frontend view directory (must contain &lt;code&gt;index.html&lt;/code&gt;), or a URL (&lt;code&gt;https://...&lt;/code&gt;) to load directly in an iframe&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;main&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;No&lt;/td&gt;
+&lt;td&gt;Path to backend service directory (Node.js entry)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;viewSize&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;No&lt;/td&gt;
+&lt;td&gt;Custom modal size for plugin view &lt;code&gt;{ &quot;width&quot;: 800, &quot;height&quot;: 600 }&lt;/code&gt;, default 600×400&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;pluginContributes&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;No&lt;/td&gt;
+&lt;td&gt;Declare UI extensions and event handlers (see below)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&quot;plugincontributes&quot;&gt;pluginContributes&lt;/h3&gt;
+&lt;p&gt;The &lt;code&gt;pluginContributes&lt;/code&gt; field lets a plugin extend the app UI and hook into app events declaratively.&lt;/p&gt;
+&lt;h4 id=&quot;contextmenus&quot;&gt;contextMenus&lt;/h4&gt;
+&lt;p&gt;Register items in the tree node right-click context menu. Each item maps to a service method.&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;json language-json&quot;&gt;&quot;contextMenus&quot;: [
+  {
+    &quot;title&quot;: &quot;Cut&quot;,
+    &quot;title_zh&quot;: &quot;剪切&quot;,
+    &quot;command&quot;: &quot;cutNode&quot;
+  }
+]
+&lt;/code&gt;&lt;/pre&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Field&lt;/th&gt;
+&lt;th&gt;Required&lt;/th&gt;
+&lt;th&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;title&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;td&gt;Menu item label (English)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;title_zh&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;No&lt;/td&gt;
+&lt;td&gt;Menu item label (Chinese), falls back to &lt;code&gt;title&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;command&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;td&gt;Service method name to call. Receives &lt;code&gt;{ node, filePath }&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;When clicked, the app calls the plugin's service method with:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;js language-js&quot;&gt;{ node: { key, children, todo: { id, content, done, ... } }, filePath: &quot;/path/to/file&quot; }
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h4 id=&quot;events&quot;&gt;events&lt;/h4&gt;
+&lt;p&gt;Hook into app-level events. Currently supported:&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;paste&lt;/code&gt;&lt;/strong&gt; — Intercept the paste action on tree nodes. When a user clicks &quot;Paste&quot;, the app checks all plugins with a &lt;code&gt;paste&lt;/code&gt; event before performing the default clipboard paste.&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;json language-json&quot;&gt;&quot;events&quot;: {
+  &quot;paste&quot;: {
+    &quot;check&quot;: &quot;getCutBuffer&quot;,
+    &quot;handler&quot;: &quot;pasteNode&quot;
+  }
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Field&lt;/th&gt;
+&lt;th&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;check&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Service method called to check if this plugin has pending data. Must return &lt;code&gt;{ ok: true, result: { node: ... } }&lt;/code&gt; if active, &lt;code&gt;{ ok: true, result: { node: null } }&lt;/code&gt; if not&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;handler&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Service method called to perform the paste. Receives &lt;code&gt;{ targetNode, filePath }&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;If &lt;code&gt;check&lt;/code&gt; returns a non-null node, the app skips the default clipboard paste and calls &lt;code&gt;handler&lt;/code&gt; instead. After a successful handler call, the tree is reloaded automatically.&lt;/p&gt;
+&lt;h4 id=&quot;views&quot;&gt;views&lt;/h4&gt;
+&lt;p&gt;Register plugin views into specific areas of the app UI. The view HTML is loaded from the plugin's &lt;code&gt;view&lt;/code&gt; directory and rendered inline as an iframe.&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;json language-json&quot;&gt;&quot;views&quot;: {
+  &quot;head&quot;: true
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Field&lt;/th&gt;
+&lt;th&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;head&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Render the plugin view at the top of the todolist, above the progress bar&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;Head view&lt;/strong&gt; receives tree data automatically whenever the todolist updates. The host sends:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;json language-json&quot;&gt;{ &quot;type&quot;: &quot;plugin-tree-update&quot;, &quot;tree&quot;: [...] }
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The view can also request the current tree data at any time:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;json language-json&quot;&gt;// View -&amp;gt; Host
+{ &quot;type&quot;: &quot;plugin-request-tree&quot; }
+
+// Host -&amp;gt; View (response)
+{ &quot;type&quot;: &quot;plugin-tree-update&quot;, &quot;tree&quot;: [...] }
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;code&gt;tree&lt;/code&gt; is the full todolist tree in plain format, with each node containing &lt;code&gt;{ key, children, todo: { id, content, done, date, ... } }&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Head views also support the standard &lt;code&gt;plugin-call&lt;/code&gt; / &lt;code&gt;plugin-result&lt;/code&gt; protocol for calling service methods, and receive &lt;code&gt;plugin-init&lt;/code&gt; on load.&lt;/p&gt;
+&lt;h2 id=&quot;service&quot;&gt;Service&lt;/h2&gt;
+&lt;p&gt;Add &lt;code&gt;@aicupa/api&lt;/code&gt; as a dependency to get full type hints. Use &lt;code&gt;createPlugin&lt;/code&gt; to define the service:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;js language-js&quot;&gt;const { createPlugin } = require('@aicupa/api')
+
+module.exports = createPlugin((api) =&amp;gt; {
+  return {
+    async myMethod(params) {
+      // api has full type hints (PluginApi)
+      const tree = await api.getTree(params.filePath)
+      // ...
+      return { ok: true }
+    },
+  }
+})
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;code&gt;createPlugin&lt;/code&gt; wrapper is optional (it's an identity function at runtime), but it provides TypeScript/IDE type inference for the &lt;code&gt;api&lt;/code&gt; parameter.&lt;/p&gt;
+&lt;p&gt;You can also use the plain export format:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;js language-js&quot;&gt;module.exports = function (api) {
+  return {
+    async myMethod(params) {
+      const tree = await api.getTree(params.filePath)
+      return { ok: true }
+    },
+  }
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;apireference&quot;&gt;API Reference&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;API&lt;/th&gt;
+&lt;th&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;api.reload(filePath)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Refresh the todolist view (without full page reload)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;api.getTree(filePath)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Get the todolist JSON tree data for the given file&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;api.store(key, value, filePath)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Save data to the todolist store&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;api.relaunch()&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Restart the entire Electron app&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;api.setTitle(title, filePath)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Set the window title&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;api.getConfig()&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Get app configuration&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;api.readFile(path)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Read a file (returns string)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;api.writeFile(path, content)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Write content to a file&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;api.readdir(dir)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;List files in a directory&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;api.mkdir(dir)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Create a directory (recursive)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;api.remove(path)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Remove a file or directory&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;api.pathJoin(...args)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Join path segments&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;api.mapTree(tree, fn)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Recursively map over a tree structure&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;api.getArray(val)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Safely convert a value to an array&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;api.base64(str)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Encode a string to base64&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;api.isWindows&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;true&lt;/code&gt; if running on Windows&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&quot;view&quot;&gt;View&lt;/h2&gt;
+&lt;p&gt;The &lt;code&gt;view&lt;/code&gt; field supports two modes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Local directory&lt;/strong&gt; (e.g. &lt;code&gt;&quot;./view&quot;&lt;/code&gt;) — loads &lt;code&gt;view/index.html&lt;/code&gt; inside a sandboxed &lt;code&gt;srcDoc&lt;/code&gt; iframe. Supports &lt;code&gt;postMessage&lt;/code&gt; communication with the service.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;URL&lt;/strong&gt; (e.g. &lt;code&gt;&quot;https://example.com/app/&quot;&lt;/code&gt;) — loads the URL directly in an iframe with &lt;code&gt;src&lt;/code&gt;. No sandboxing or &lt;code&gt;postMessage&lt;/code&gt; bridge — useful for embedding external web apps.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre&gt;&lt;code class=&quot;json language-json&quot;&gt;// Local view
+&quot;view&quot;: &quot;./view&quot;
+
+// URL view
+&quot;view&quot;: &quot;https://saber2pr.top/editor/&quot;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;localview&quot;&gt;Local View&lt;/h3&gt;
+&lt;p&gt;The local view is an HTML file rendered inside a sandboxed iframe. It communicates with the service via &lt;code&gt;postMessage&lt;/code&gt;:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;html language-html&quot;&gt;&amp;lt;script&amp;gt;
+  let callId = 0
+  const pending = {}
+  let currentFilePath = ''
+
+  // Call a service method (with timeout to prevent hanging)
+  function callPlugin(method, params) {
+    return new Promise((resolve, reject) =&amp;gt; {
+      const id = ++callId
+      const timer = setTimeout(() =&amp;gt; {
+        delete pending[id]
+        reject(new Error('timeout'))
+      }, 2000)
+      pending[id] = {
+        resolve: (v) =&amp;gt; { clearTimeout(timer); resolve(v) },
+        reject: (e) =&amp;gt; { clearTimeout(timer); reject(e) },
+      }
+      window.parent.postMessage(
+        { type: 'plugin-call', id, method, params },
+        '*'
+      )
+    })
+  }
+
+  // Handle responses and init
+  window.addEventListener('message', (event) =&amp;gt; {
+    const msg = event.data
+
+    // Receive filePath from host on init
+    if (msg?.type === 'plugin-init') {
+      currentFilePath = msg.filePath || ''
+      return
+    }
+
+    // Handle service call results
+    if (msg?.type === 'plugin-result' &amp;amp;&amp;amp; pending[msg.id]) {
+      const { resolve, reject } = pending[msg.id]
+      delete pending[msg.id]
+      if (msg.error) {
+        reject(new Error(msg.error))
+      } else {
+        resolve(msg.result)
+      }
+    }
+  })
+
+  // Example: call service method
+  async function doSomething() {
+    const result = await callPlugin('myMethod', {
+      filePath: currentFilePath,
+    })
+    console.log(result)
+  }
+&amp;lt;/script&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;pitfalls&quot;&gt;Pitfalls&lt;/h3&gt;
+&lt;h4 id=&quot;callpluginmusthaveatimeout&quot;&gt;callPlugin must have a timeout&lt;/h4&gt;
+&lt;p&gt;The &lt;code&gt;callPlugin&lt;/code&gt; function uses &lt;code&gt;postMessage&lt;/code&gt; to communicate with the host. If the host or service is not ready when the message is sent (e.g., &lt;code&gt;plugin-init&lt;/code&gt; hasn't fired yet, or the service hasn't initialized), the &lt;code&gt;plugin-result&lt;/code&gt; response will never arrive — causing the Promise to hang forever. This silently blocks all downstream logic (data loading, saving, etc.).&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Always add a timeout&lt;/strong&gt; (e.g., 2 seconds) to &lt;code&gt;callPlugin&lt;/code&gt; so it rejects on time and fallback logic can run.&lt;/p&gt;
+&lt;h4 id=&quot;uselocalstorageasafallbackforviewsidepersistence&quot;&gt;Use localStorage as a fallback for view-side persistence&lt;/h4&gt;
+&lt;p&gt;Because &lt;code&gt;callPlugin&lt;/code&gt; can fail silently (timeout, service not ready), don't rely solely on the service for persisting view-side data like user input. Write to &lt;code&gt;localStorage&lt;/code&gt; immediately as a synchronous backup, and attempt the service call in parallel:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;js language-js&quot;&gt;function saveData(val) {
+  localStorage.setItem('my_key', val)               // instant, reliable
+  callPlugin('save', { value: val }).catch(() =&amp;gt; {}) // async, best-effort
+}
+
+async function loadData() {
+  try {
+    const res = await callPlugin('load', {})         // try service first
+    if (res?.result?.value) return res.result.value
+  } catch {}
+  return localStorage.getItem('my_key')              // fallback
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;messageprotocol&quot;&gt;Message Protocol&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;View -&amp;gt; Host&lt;/strong&gt; (call service):&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;json language-json&quot;&gt;{ &quot;type&quot;: &quot;plugin-call&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;myMethod&quot;, &quot;params&quot;: {} }
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;Host -&amp;gt; View&lt;/strong&gt; (init with filePath):&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;json language-json&quot;&gt;{ &quot;type&quot;: &quot;plugin-init&quot;, &quot;filePath&quot;: &quot;/path/to/file&quot; }
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;Host -&amp;gt; View&lt;/strong&gt; (service result):&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;json language-json&quot;&gt;{ &quot;type&quot;: &quot;plugin-result&quot;, &quot;id&quot;: 1, &quot;result&quot;: {} }
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;installation&quot;&gt;Installation&lt;/h2&gt;
+&lt;h3 id=&quot;fromnpm&quot;&gt;From npm&lt;/h3&gt;
+&lt;p&gt;Plugins published to npm with the &lt;code&gt;@aicupa/plugin-&lt;/code&gt; prefix can be searched and installed from the Plugin Marketplace (click the plugin icon in the bottom toolbar).&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Searching a full package name (e.g. &lt;code&gt;@aicupa/plugin-overdue-tasks&lt;/code&gt;) uses a direct registry lookup for faster results&lt;/li&gt;
+&lt;li&gt;Installation downloads the tarball directly from &lt;code&gt;registry.npmjs.org&lt;/code&gt; (bypasses local npm config / private registries)&lt;/li&gt;
+&lt;li&gt;Before installing, the app validates that the package has a &lt;code&gt;view&lt;/code&gt; field in its &lt;code&gt;package.json&lt;/code&gt;. Packages without it are rejected as invalid plugins&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;fromlocaldirectory&quot;&gt;From local directory&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Click the plugin icon in the bottom toolbar&lt;/li&gt;
+&lt;li&gt;Select &quot;Plugin Market&quot; from the dropdown&lt;/li&gt;
+&lt;li&gt;Click &quot;Install from local&quot; in the bottom bar&lt;/li&gt;
+&lt;li&gt;Select the plugin directory&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;storage&quot;&gt;Storage&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Plugins are installed to &lt;code&gt;~/.todoListNative/plugins/&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Plugin registry is stored at &lt;code&gt;~/.todoListNative/plugins.json&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;The &lt;code&gt;@aicupa/api&lt;/code&gt; package is automatically provisioned at &lt;code&gt;~/.todoListNative/plugins/node_modules/@aicupa/api/&lt;/code&gt; so all plugins can &lt;code&gt;require&lt;/code&gt; it without bundling&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;examples&quot;&gt;Examples&lt;/h2&gt;
+&lt;p&gt;Official plugin examples are available at &lt;a href=&quot;https://github.com/aicupa&quot;&gt;github.com/aicupa&lt;/a&gt; for reference.&lt;/p&gt;</description>
+<category>posts</category>
+<pubDate>Sat, 13 Jun 2026 07:25:32 GMT</pubDate>
+</item>
+<item>
+<title>Why aicupa is the ultimate todo for developers</title>
+<link>https://docs.aicupa.com/blog/1613233789/2745630000/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/blog/1613233789/2745630000/</guid>
+<description>&lt;h2 id=&quot;whyarewerebuildingatodolistwhentherearealreadyhundredsonthemarket&quot;&gt;Why Are We Rebuilding a Todo List When There Are Already Hundreds on the Market?&lt;/h2&gt;
+&lt;p&gt;Before starting the &lt;strong&gt;aicupa (Todo List)&lt;/strong&gt; project, many people, including fellow developers, asked me the exact same question:
+&quot;There’s already Todoist, Things, Notion, Microsoft To Do, and every phone comes with a native notes app. This space is as crowded as it gets—why bother reinventing the wheel?&quot;&lt;/p&gt;
+&lt;p&gt;The answer is simple, yet it cuts right to the chase: &lt;strong&gt;Because 99% of the todo software on the market is designed for admin staff, homemakers, or meeting recorders. They have absolutely no clue what a geek or full-stack engineer who needs to maintain long, deep periods of hyper-focus actually needs.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Traditional todo lists are built for &quot;recording,&quot; whereas developers chase &quot;Context-Free Seamless Execution.&quot; Today, let’s drop the marketing buzzwords and look at things through a pure software engineering lens to discuss why current tools fail us, and how aicupa is engineered from the ground up as an efficiency substrate for developers.&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3 id=&quot;1flatlistsvsfractaltreearchitectureantiflatlist&quot;&gt;1. Flat Lists vs. Fractal Tree Architecture (Anti-Flat List)&lt;/h3&gt;
+&lt;p&gt;Open any mainstream todo app, and you'll find that their underlying data model is essentially a &lt;strong&gt;one-dimensional, flat linear array&lt;/strong&gt;. Even if a tool supports &quot;subtasks,&quot; it’s usually just a rigid, two-level nesting that cannot branch out infinitely.&lt;/p&gt;
+&lt;p&gt;When a developer faces a massive technical epic—like &quot;refactoring a core legacy module&quot; or &quot;debugging an intermittent production memory leak&quot;—forcing those tasks into a flat list instantly triggers severe &lt;strong&gt;Cognitive Overload&lt;/strong&gt;. Your brain is forced to process dozens of trivial tasks sitting on the same visual hierarchy.&lt;/p&gt;
+&lt;p&gt;In software engineering, we organize complex code using directory trees, component trees, and Abstract Syntax Trees (AST). Managing your milestones should follow the exact same logic. &lt;strong&gt;The core architecture of aicupa is entirely based on an infinite fractal task tree.&lt;/strong&gt; It allows you to strip down a macro-vision layer by layer—just like decoupling code modules—until the leaf nodes at the very edge turn into atomic, 5-minute operations that you can check off without thinking.&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3 id=&quot;2traditionalaigimmicksvstrueproductionreductiongatesrealworldaiagent&quot;&gt;2. Traditional AI Gimmicks vs. True Production Reduction Gates (Real-World AI Agent)&lt;/h3&gt;
+&lt;p&gt;Many traditional todo apps have hopped on the LLM bandwagon, but their implementations are often incredibly gimmicky. They either give you an AI button to polish your task titles or generate a dry, wordy text list that you still have to manually copy and paste. That isn't productivity; it's information noise.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The built-in AI capability of aicupa operates strictly as a &quot;Reduction Gatekeeper&quot; tied to real engineering boundaries.&lt;/strong&gt;
+When you feed a vague goal into aicupa (e.g., &quot;Launch my full-stack Micro-SaaS side project next week&quot;), the underlying AI agent won't give you generic advice like &quot;stay healthy and talk to users.&quot; Instead, it acts as a cold, ruthless Tech Lead:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;It forcefully kills any vanity features that do not belong to the absolute MVP (Minimum Viable Product) scope.&lt;/li&gt;
+&lt;li&gt;It automatically derives a structured &lt;code&gt;*.todo&lt;/code&gt; tree with rigid priority levels—P1 (Launch Roadblocks), P2 (Canary/Beta), and P3 (Long-term Evolution)—driven by the &lt;strong&gt;Rule of Three and Topological Sorting&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;The entire process takes a single click, patching the generated tree directly into your current workspace without any manual formatting.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr /&gt;
+&lt;h3 id=&quot;3killingcontextswitchingembeddingyourtodointotheidezerocontextswitching&quot;&gt;3. Killing Context Switching: Embedding Your Todo into the IDE (Zero Context Switching)&lt;/h3&gt;
+&lt;p&gt;This is the ultimate fatal flaw of every standalone todo application when it comes to developers—&lt;strong&gt;they live entirely outside of your primary production ecosystem.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;As a coding machine, your peak focus belongs to your editor, your terminal, and your Git commit history.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Imagine you are deep in a flow state refactoring code and run into an edge-case bug you need to log, or you have a 3-minute window while waiting for a local build to compile and want to review 5 technical terms or check your health todo.&lt;/li&gt;
+&lt;li&gt;If you have to switch out of your development environment, open a browser tab, or unlock your phone to access a heavy standalone client—&lt;strong&gt;the very second you hit &lt;code&gt;Alt+Tab&lt;/code&gt; or look away, your hard-earned Flow State is shattered.&lt;/strong&gt; Rebuilding that mental cache of your codebase takes a massive toll on your time.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;The core moat of aicupa is its native VS Code Extension that seamlessly integrates into your development environment.&lt;/strong&gt;
+In the aicupa ecosystem, all your AI-deconstructed or manually mapped task trees reside as a lightweight, clean &lt;code&gt;TreeView&lt;/code&gt; right in your IDE sidebar. You never switch windows. Your left eye stays locked on the source code while your right hand collapses or checks off nodes in the sidebar. Your hands never leave the keyboard, your focus is preserved, and managing tasks becomes a zero-friction, intuitive habit.&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3 id=&quot;4bloatedsocialwrappersvscoldminimalistgeekaesthetics&quot;&gt;4. Bloated Social Wrappers vs. Cold, Minimalist Geek Aesthetics&lt;/h3&gt;
+&lt;p&gt;Open most modern productivity tools, and you'll find the homepage littered with colorful custom tags, habit-tracking calendars, social sharing squares, and gamified point/badge systems. These motivational mechanics are designed for the general public. For minimalists who spend their days looking at terminals and dark themes, they are nothing short of visual and mental pollution.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;aicupa strips away every piece of garbage functionality that pollutes your visual bandwidth.&lt;/strong&gt;
+We provide nothing but a sharp, high-contrast dark aesthetic that adapts perfectly to your code editor and terminal. There are no redundant animations or wordy prompts on the UI—just raw nodes and states, leaving 100% of your cognitive capacity for thinking itself.&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3 id=&quot;5infrastructureclosedloopallplatformlivesyncprivatedockerdeployment&quot;&gt;5. Infrastructure Closed Loop: All-Platform Live Sync &amp;amp; Private Docker Deployment&lt;/h3&gt;
+&lt;p&gt;A true developer never accepts having their core personal data permanently locked inside a closed commercial ecosystem.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Multi-Platform Live Sync&lt;/strong&gt;: Whether you prefer mapping out architectures on the web (&lt;code&gt;app.aicupa.com&lt;/code&gt;), immersing yourself in lightweight native Windows/macOS desktop clients, or interacting frequently inside your IDE sidebar, all your &lt;code&gt;*.todo&lt;/code&gt; data synchronizes in real time with millisecond latency. There are no file conflicts or version-overwriting hazards typical of old cloud sync architectures.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Self-Hosted Docker Deployment&lt;/strong&gt;: For hardcore geeks with strict privacy requirements or those who want to deploy their efficiency infrastructure on a private NAS or cloud server, aicupa provides an out-of-the-box Docker image. Run a single command, and you have absolute physical ownership of your data.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Directed Timeline Dependencies&lt;/strong&gt;: When your daily schedule collides, one click switches you to the Timeline View. You can map arrows between task nodes exactly like drawing control flows in a system architecture design, allowing you to spot the absolute blocking nodes at a glance.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr /&gt;
+&lt;h3 id=&quot;conclusionmanageyourlifelikeproductioncode&quot;&gt;🛠️ Conclusion: Manage Your Life Like Production Code&lt;/h3&gt;
+&lt;p&gt;The world doesn't need another generic memo app to remind you to &quot;buy milk at 3 PM.&quot; What the world actually lacks is an efficiency baseline built exclusively for developers—one that shadows your engineering pipeline, protects your coding flow, and uses AI to ruthlessly strip away unnecessary cognitive load.&lt;/p&gt;
+&lt;p&gt;Ditch the heavy corporate boards that force you to fill out forms daily, and drop the childish habit apps. Pass your vague logic to the AI to deconstruct, and keep your cleanest, deepest execution dedicated to the task tree inside your code editor.&lt;/p&gt;
+&lt;p&gt;👉 &lt;strong&gt;&lt;a href=&quot;https://aicupa.com/&quot;&gt;Visit aicupa.com today and experience an AI todo system built truly for geeks.&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;</description>
+<category>blog</category>
+<pubDate>Tue, 09 Jun 2026 05:39:42 GMT</pubDate>
+</item>
+<item>
+<title>Optimizing developer wellness plan with ai todo</title>
+<link>https://docs.aicupa.com/blog/1613233789/11619683/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/blog/1613233789/11619683/</guid>
+<description>&lt;h2 id=&quot;tuningyourbiologicalserverhighcohesionlowcouplingpersonalwellnessfordevelopers&quot;&gt;Tuning Your Biological Server: High-Cohesion, Low-Coupling Personal Wellness for Developers&lt;/h2&gt;
+&lt;p&gt;As engineers, hackers, and independent developers, we willingly sacrifice entire weekends to optimize memory allocations, clear up database locks, or shave a few kilobytes off a production compilation bundle.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Yet, ironically, we treat our own bodies—the most complex and critical bio-server we own—like an unmonitored legacy system running on over-allocated, thermal-throttling hardware.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;We stare at high-contrast displays for twelve hours straight, sit completely motionless, and ignore basic hydration. By mid-afternoon, the inevitable &quot;Brain Fog&quot; sets in: memory access times slow down, debugging speeds plummet, and creative processing hits a complete wall.&lt;/p&gt;
+&lt;p&gt;Most developers want to fix this, but the wellness apps on the market are &lt;strong&gt;bloated, intrusive, and structurally incompatible with a developer's workflow.&lt;/strong&gt; They force you to manually track macro-calories, write long mindfulness journals, and navigate heavy UI animations. This high &lt;strong&gt;Cognitive Load&lt;/strong&gt; interrupts your work patterns, causing you to delete the app within 72 hours.&lt;/p&gt;
+&lt;p&gt;We need a solution that aligns with clean software design principles: &lt;strong&gt;High Cohesion (targeting core neurochemical baselines) and Low Coupling (never interrupting your development flow).&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id=&quot;refactoringthebioserverapragmaticruntimeconfiguration&quot;&gt;🛠️ Refactoring the Bio-Server: A Pragmatic Runtime Configuration&lt;/h3&gt;
+&lt;p&gt;Stop attempting massive, disruptive lifestyle transformations. Instead, treat symptoms like sluggishness or brain fog as system error logs, and use an AI engine to compile them into low-friction, script-like micro-actions that run silently in the background:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;typescript language-typescript&quot;&gt;// Treat personal health tracking like a collection of low-overhead cron tasks
+const developerWellnessConfig = {
+  cron: {
+    &quot;0 9 * * *&quot;: &quot;mitochondrial_boost&quot;,  // Morning: Co-enzyme B-complex (Activates energy metabolism, targets brain fog)
+    &quot;0 22 * * *&quot;: &quot;neurological_relax&quot;  // Night: Highly bioavailable Chelated Magnesium (Calms sympathetic nervous system)
+  },
+  workflow: {
+    lunch_macro: &quot;High lean protein + zero refined carbs + dark greens (Prevents postprandial insulin spikes and afternoon fatigue)&quot;,
+    hardware_flush: &quot;Every 90 minutes of active terminal input, trigger a 2-minute standing stretch to clear visual cache&quot;
+  }
+};
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The genius of this configuration lies in its &lt;strong&gt;near-zero execution cost&lt;/strong&gt;. Swallowing a supplement takes 5 seconds; standing up to stretch takes 2 minutes. It requires zero nutritional obsessing. You simply follow the tasks in sequence and check them off like a simple deployment script.&lt;/p&gt;
+&lt;h3 id=&quot;embeddingyourpersonalruntimedirectlyinyourworkspace&quot;&gt;💡 Embedding Your Personal Runtime Directly in Your Workspace&lt;/h3&gt;
+&lt;p&gt;However, if checking off these health tasks requires you to fish your phone out of your pocket and open a colorful, gamified lifestyle tracking app every couple of hours, your deep development flow state is instantly broken.&lt;/p&gt;
+&lt;p&gt;To achieve absolute &quot;low coupling,&quot; &lt;strong&gt;aicupa · Todo List&lt;/strong&gt; embeds your wellness plan directly inside your &lt;strong&gt;VS Code Extension&lt;/strong&gt; sidebar.&lt;/p&gt;
+&lt;p&gt;Operating as an uncompromised &lt;strong&gt;AI Todo ecosystem&lt;/strong&gt;, it lets you track your daily personal runtime without ever looking away from your terminal. Your AI-compiled energy recovery tree sits quietly within your editor's native &lt;code&gt;TreeView&lt;/code&gt;. While a test suite executes or a container spins up, you check your P1 node, take a drink of water, tap a checkbox inside your IDE, and keep typing code without breaking your stride.&lt;/p&gt;
+&lt;p&gt;It contains absolutely zero social feeds or marketing distractions—just a clean, high-contrast, dark-mode layout that blends seamlessly into your existing development theme. Combined with frictionless live synchronization across &lt;code&gt;app.aicupa.com&lt;/code&gt;, native desktop builds, and private self-hosted Docker nodes, your performance data stays locked, secure, and unified.&lt;/p&gt;
+&lt;p&gt;Stop letting your primary bio-engine run into critical thermal failure. Delegate the structural optimization to an AI, and keep your focus locked on a clean execution tree.&lt;/p&gt;
+&lt;p&gt;👉 &lt;strong&gt;&lt;a href=&quot;https://aicupa.com/&quot;&gt;Go to aicupa.com and start tuning your personal biology like production code today.&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;</description>
+<category>blog</category>
+<pubDate>Tue, 09 Jun 2026 03:32:06 GMT</pubDate>
+</item>
+<item>
+<title>Designing system architecture via ai todo</title>
+<link>https://docs.aicupa.com/blog/1613233789/3519968650/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/blog/1613233789/3519968650/</guid>
+<description>&lt;h2 id=&quot;architectsstopusingflatdirectionlesscanvasboardstodesigndistributedsystems&quot;&gt;Architects: Stop Using Flat, Directionless Canvas Boards to Design Distributed Systems&lt;/h2&gt;
+&lt;p&gt;When tech leads and system architects map out an expansive new infrastructure plan—such as an automated D2C (Design-to-Code) rendering pipeline or a multi-node, real-time data sync engine—the brain operates in a highly chaotic, multi-dimensional space.&lt;/p&gt;
+&lt;p&gt;AST parsing trees, pixel-matching visual audit runners, eventual consistency merges, and fallback disaster recovery strategies all fight for mental real estate simultaneously.&lt;/p&gt;
+&lt;p&gt;The default reaction is to spin up an online canvas board and cover it with a colorful array of boxes and intersecting arrows. &lt;strong&gt;However, flat canvas boards suffer from a fatal flaw: they cannot accurately represent the core engineering realities of chronological order (Timeline) and structural dependency (Dependencies).&lt;/strong&gt; The resulting diagrams look exceptional during presentations, but leave development teams completely blind as to what base layer modules need to be committed in week one.&lt;/p&gt;
+&lt;p&gt;In software engineering, data and execution flows are directional and sequential. Your deployment roadmap must mirror this reality through a strict &lt;strong&gt;Architecture Chrono Tree&lt;/strong&gt;.&lt;/p&gt;
+&lt;h3 id=&quot;drivingtechnicalroadmapsviatopologicalordering&quot;&gt;🛠️ Driving Technical Roadmaps via Topological Ordering&lt;/h3&gt;
+&lt;p&gt;Rather than drawing loose lines on an open canvas, you can treat your architecture plan like a directed graph. Using an AI-driven deconstruction pipeline, you can flatten complex technical goals into a sequential topology where no node can be built until its absolute prerequisites are satisfied:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;text language-text&quot;&gt;[Base Layer: Core Data Pipeline] ──────&amp;gt; Build underlying raw JSON parser to extract structural node trees.
+                                            │
+                                            ▼ (Unlock downstream tasks upon completion)
+[Quality Assurance: Visual Auditing] ──&amp;gt; Inject Playwright headless runners to trigger pixel-match regressions.
+                                            │
+                                            ▼ 
+[Infrastructure: CI/CD Deployment]   ──&amp;gt; Containerize system via Docker and wire up Prometheus metrics telemetry.
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This approach transforms a complex system architecture plan from an unpredictable, confusing maze into a &lt;strong&gt;highly systematic, step-by-step path to production&lt;/strong&gt;. The engineering team understands exactly where the critical path lies, and development cycles scale without friction.&lt;/p&gt;
+&lt;h3 id=&quot;controllingprojecttimelineslikeadatastream&quot;&gt;💡 Controlling Project Timelines Like a Data Stream&lt;/h3&gt;
+&lt;p&gt;For technical leaders who juggle code reviews, architectural planning, and active production incidents, standard flat todo lists are completely useless. The moment an unexpected production bug derails your day, a flat list fails to help you recalculate your broader engineering timeline in real time.&lt;/p&gt;
+&lt;p&gt;This exact constraint is why &lt;strong&gt;aicupa · Todo List&lt;/strong&gt; introduces a native &lt;strong&gt;Timeline View with Directed Task Dependencies&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Within this &lt;strong&gt;AI Todo ecosystem&lt;/strong&gt; engineered for full-stack architects, you don't just generate task trees from textual ideas; you gain a fully interactive &lt;strong&gt;dependency timeline&lt;/strong&gt;. You draw explicit arrows between your milestones exactly like routing control flows in a system diagram. If a critical base-layer component runs into an unexpected hitch, moving its block on the timeline dynamically adjusts all downstream engineering tasks, instantly wiping out scheduling anxiety.&lt;/p&gt;
+&lt;p&gt;Because it runs natively as a &lt;strong&gt;VS Code Extension&lt;/strong&gt;, tech leads can manage high-level team milestones without ever leaving their primary development workspace. It delivers an uncompromised, minimal dark aesthetic across its web client (&lt;code&gt;app.aicupa.com&lt;/code&gt;), native desktop builds, and self-hosted Docker environments.&lt;/p&gt;
+&lt;p&gt;Stop drifting across chaotic canvas diagrams. Offload the chronological sequence modeling to an AI, and maintain an organized path to deployment with a structured task tree.&lt;/p&gt;
+&lt;p&gt;👉 &lt;strong&gt;&lt;a href=&quot;https://aicupa.com/&quot;&gt;Go to aicupa.com and start tuning your personal biology like production code today.&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;</description>
+<category>blog</category>
+<pubDate>Tue, 09 Jun 2026 03:32:06 GMT</pubDate>
+</item>
+<item>
+<title>Streamlining open source issues with ai todo</title>
+<link>https://docs.aicupa.com/blog/1613233789/4104145235/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/blog/1613233789/4104145235/</guid>
+<description>&lt;h2 id=&quot;opensourcemaintenancedeconstructinga300linecrashlogintoanactionablepipeline&quot;&gt;Open Source Maintenance: Deconstructing a 300-Line Crash Log into an Actionable Pipeline&lt;/h2&gt;
+&lt;p&gt;For creators of open-source projects, packages, or CLI utilities, the absolute worst part of the job isn't writing new code—&lt;strong&gt;it’s waking up to a bright red notification badge on your repository's Issue tracker.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Bug reports from the community are notoriously chaotic. A typical submission consists of a brief, vague description followed by an unformatted 200-line stack trace and a massive dump of non-standard environment variables. Facing this massive cognitive load after a long day of primary work triggers instant procrastination. You close the tab, the issue rots, and your project's technical debt mounts.&lt;/p&gt;
+&lt;p&gt;Open-source contributions run purely on limited spare energy. To prevent maintainer burnout, you must intercept these raw logs and &lt;strong&gt;flatten them into a highly predictable, mechanical debug checklist.&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id=&quot;scriptingthedeconstructionofgithubissues&quot;&gt;🛠️ Scripting the Deconstruction of GitHub Issues&lt;/h3&gt;
+&lt;p&gt;You don’t have time to manually organize GitHub Project boards for every bug. By using a lightweight runner powered by Bun, you can parse the raw Markdown payload of an incoming issue through an LLM to extract the exact points of failure and organize them into an explicit life cycle:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;typescript language-typescript&quot;&gt;// A lightweight automated workflow utility for OSS maintainers
+import { readGitHubIssue, generateTodoJson } from &quot;./oss-utils&quot;;
+
+async function mapIssueToWorkflow(issueNumber: number) {
+  const issueMarkdown = await readGitHubIssue(issueNumber);
+
+  // Strip away emotional chatter and extract the raw architectural failure points
+  const debugPipeline = await generateTodoJson(issueMarkdown, {
+    format: &quot;Tree&quot;,
+    phases: [&quot;Isolate&quot;, &quot;Test&quot;, &quot;Patch&quot;, &quot;Release&quot;]
+  });
+
+  // Persist directly into a light, local task format
+  await Bun.write(`./debug/issue-${issueNumber}.todo`, JSON.stringify(debugPipeline));
+  console.log(`🚀 Issue #${issueNumber} successfully flattened into an atomic debug tree!`);
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Running this script converts a messy, unreadable bug report into a sequential, actionable task tree:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;text language-text&quot;&gt;└─ 🐛 Bug-Hunting: Bun Build Path Error (#412)
+   ├─ 🔴 [CRITICAL] Minimum Isolation ──&amp;gt; Spin up a bare-bones local environment replicating the Bun v1.1 flags from the report.
+   ├─ 🔴 [CRITICAL] Assert Failures  ──&amp;gt; Inject a set of boundary unit assertions targeting the failing `path.resolve` node.
+   ├─ 🟡 [ROUTINE]  Runtime Patch   ──&amp;gt; Substitute platform-specific string operations with an explicit cross-runtime path system.
+   └─ 🔵 [DEFER]    Community Loop   ──&amp;gt; Deploy a semantic patch version tag and trigger an automated reply to notify the author.
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This structural transformation changes the entire psychology of debugging: &lt;strong&gt;it downgrades an overwhelming architectural puzzle into a series of minor, low-stress operational checks.&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id=&quot;apuredistractionfreedebuggingenvironment&quot;&gt;💡 A Pure, Distraction-Free Debugging Environment&lt;/h3&gt;
+&lt;p&gt;The ultimate friction point when patching a library occurs when you are forced to cycle your window focus between your terminal runner, your source files, and a browser-based management dashboard. This constant cycling fragments your focus.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;aicupa · Todo List&lt;/strong&gt; was created specifically to eliminate this systemic fragmentation.&lt;/p&gt;
+&lt;p&gt;Operating as a streamlined &lt;strong&gt;AI Todo ecosystem&lt;/strong&gt;, it integrates directly as a native &lt;strong&gt;VS Code Extension&lt;/strong&gt;. The &lt;code&gt;*.todo&lt;/code&gt; structures generated from your automated issue triaging scripts render cleanly in your editor's sidebar panel. Your hands stay locked on your keyboard; you review code in the center pane and check off isolated debug steps on the right.&lt;/p&gt;
+&lt;p&gt;It features an ultra-clean, high-contrast dark theme completely stripped of social notifications, gamified stats, or heavy UI layouts. Backed by live cloud sync architecture running through &lt;code&gt;app.aicupa.com&lt;/code&gt; or private self-hosted Docker containers, your task states stay instantly locked in across all your screens.&lt;/p&gt;
+&lt;p&gt;Stop allowing open-source issues to drain your mental energy. Pass the raw stack traces to an AI to flatten, and handle the actual debugging within the deep focus of your terminal tree.&lt;/p&gt;</description>
+<category>blog</category>
+<pubDate>Tue, 09 Jun 2026 03:32:06 GMT</pubDate>
+</item>
+<item>
+<title>Generating micro saa slaunch with ai todo</title>
+<link>https://docs.aicupa.com/blog/1613233789/563064912/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/blog/1613233789/563064912/</guid>
+<description>&lt;h2 id=&quot;theindiehackerscursewhyisyourmvpstillsittingonlocalhostafter6months&quot;&gt;The Indie Hacker’s Curse: Why is Your MVP Still Sitting on Localhost After 6 Months?&lt;/h2&gt;
+&lt;p&gt;A bizarre paradox plagues indie hackers and full-stack engineers alike:
+Your local &lt;code&gt;src/&lt;/code&gt; directory is an absolute masterpiece. It features highly scalable architectures, beautifully encapsulated component libraries, rigid TypeScript boundaries, and multi-language routing hooks. Yet, &lt;strong&gt;when you visit your production domain, you are still greeted by a generic Vercel 404 page.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;The core reason your project remains unlaunched isn't a lack of engineering ability; it's &lt;strong&gt;technical perfectionism acting as a psychological shield against market feedback.&lt;/strong&gt; Every time you approach a functional closed-loop, your brain invents edge-case features to build—&lt;em&gt;&quot;Let’s add global keyboard shortcuts first,&quot;&lt;/em&gt; or &lt;em&gt;&quot;I should refactor these Tailwind configuration variables for better thematic styling.&quot;&lt;/em&gt; This is how scope creep kills products.&lt;/p&gt;
+&lt;p&gt;In software engineering, we prevent architecture drift by setting &lt;strong&gt;Hard Boundaries&lt;/strong&gt;. Building a business requires the exact same discipline. You need a ruthlessly objective system to strip your product down to its bare, minimum viable bones.&lt;/p&gt;
+&lt;h3 id=&quot;haltingcodebloataruntimeguardforyourscope&quot;&gt;🛠️ Halting Code Bloat: A Runtime Guard for Your Scope&lt;/h3&gt;
+&lt;p&gt;Do not use heavy project management boards like Jira or Trello to run a solo side project; their structural friction eats away at your coding momentum. Instead, run a lightweight script to act as a &quot;reduction gatekeeper&quot; before committing to any new feature. It forces your ideas through an AI-backed sanity check to spit out a lean, uncompromised tree of tasks:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;typescript language-typescript&quot;&gt;// A lightweight scope gatekeeper powered by Bun
+import { fetchAiCli } from &quot;./ai-agent&quot;;
+
+interface FeatureNode {
+  title: string;
+  isMustHave: boolean; // Is this absolutely essential to close the functional loop?
+  estimatedHours: number;
+}
+
+// Pass in your feature idea to let the AI analyze your scope drift
+const verifyMvpScope = async (featureDescription: string) =&amp;gt; {
+  const check = await fetchAiCli&amp;lt;FeatureNode&amp;gt;(`
+    Analyze if the feature: &quot;${featureDescription}&quot; is an absolute roadblocker for the initial MVP release.
+    If it is purely an optimization or a nice-to-have, flag isMustHave as false and exclude it from the launch branch.
+  `);
+
+  if (!check.isMustHave) {
+    console.log(`⚠️ Scope Guard: Feature [${check.title}] ruthlessly rejected! Push it to the post-launch backlog. Do not write this line of code tonight.`);
+  }
+};
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Running this logic ensures your entire deployment blueprint is compressed into tight, minimal &lt;code&gt;*.todo&lt;/code&gt; entries:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;🔴 MUST-HAVE (The Launch Baseline)&lt;/strong&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;▫️ Wire up core data encryption and save payload to local &lt;code&gt;LocalStorage&lt;/code&gt; [2h]&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;▫️ Inject a static, raw checkout button pointing directly to Stripe Hosted Checkout, bypassing complex internal subscription state machines [3h]&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;❌ DEFERRED (Forbidden Pre-Launch)&lt;/strong&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;▫️ Build native system-level dark mode sync hooks (Post-launch backlog)&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;▫️ Integrate 3rd-party social OAuth providers (Stick to a primitive magic link first)&lt;/p&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;You are no longer building an overwhelming, endless product. You are clearing a flat path of verified milestones, checking them off like a green suite of passing unit tests.&lt;/p&gt;
+&lt;h3 id=&quot;pinningyourscopeboundariesdirectlyinyourworkspace&quot;&gt;💡 Pinning Your Scope Boundaries Directly in Your Workspace&lt;/h3&gt;
+&lt;p&gt;Once you have a pristine, minimal roadmap, the worst thing you can do is break your coding flow state by constantly switching to an external browser tab or mobile app to check off completed tasks. &lt;strong&gt;Every instance of context switching destroys deep focus.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;This is exactly why this minimalist efficiency philosophy is built right into &lt;strong&gt;aicupa · Todo List&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Discarding the bloated social trackers and corporate metric boards of typical productivity apps, &lt;strong&gt;aicupa&lt;/strong&gt; is an &lt;strong&gt;AI-driven Todo ecosystem&lt;/strong&gt; engineered strictly for solo hackers and developers. The minimal launch trees generated by the AI agent live natively inside your &lt;strong&gt;VS Code Extension&lt;/strong&gt; sidebar. While waiting for a local Bun or Webpack build to compile, you can glance at a high-contrast sidebar inside your IDE, tick off a completed P1 node, and maintain absolute terminal momentum.&lt;/p&gt;
+&lt;p&gt;Whether you capture raw ideas on your phone on the go, or code across office and home machines, your &lt;code&gt;*.todo&lt;/code&gt; trees stay seamlessly updated via live multi-platform synchronization or a self-hosted Docker deployment.&lt;/p&gt;
+&lt;p&gt;Stop letting your Micro-SaaS collect digital dust on a local hard drive. Delegate the scope-cutting to an AI, and leave the rapid path to production to a clean task tree in your editor.&lt;/p&gt;
+&lt;p&gt;👉 &lt;strong&gt;&lt;a href=&quot;https://aicupa.com/&quot;&gt;Go to aicupa.com and start tuning your personal biology like production code today.&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;</description>
+<category>blog</category>
+<pubDate>Tue, 09 Jun 2026 03:32:06 GMT</pubDate>
+</item>
+<item>
+<title>Deconstructing legacy codebase refactor via ai todo</title>
+<link>https://docs.aicupa.com/blog/1613233789/851534948/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/blog/1613233789/851534948/</guid>
+<description>&lt;h2 id=&quot;breakingdownamonolithiclegacycomponentwithanastmentalmodel&quot;&gt;Breaking Down a Monolithic Legacy Component with an AST Mental Model&lt;/h2&gt;
+&lt;p&gt;Tackling deep legacy code bases generally leads to one of two outcomes: either you lose yourself halfway through a maze of implicit side effects and abandon the branch, or you touch a single utility function and trigger a massive, cascading TypeScript type avalanche that breaks local compilation entirely.&lt;/p&gt;
+&lt;p&gt;Refactoring isn't a brute-force endeavor; it is an exercise in &lt;strong&gt;incremental surgery&lt;/strong&gt;. If you approach a thousand-line component written during the early Webpack era—littered with &lt;code&gt;any&lt;/code&gt; types and obsolete data patterns—and try to rewrite it all in a single evening, reality will break you.&lt;/p&gt;
+&lt;p&gt;Modern software engineering mandates defensive coding patterns to mitigate risk. System migration requires the exact same approach: a &lt;strong&gt;Defensive Refactoring Tree&lt;/strong&gt;. Before altering a single line of core business logic, you must isolate the dependency chain, define public interface contracts, and decouple atomic modification steps exactly like an Abstract Syntax Tree (AST).&lt;/p&gt;
+&lt;h3 id=&quot;theatomicblueprintforprogressiverefactoring&quot;&gt;🛠️ The Atomic Blueprint for Progressive Refactoring&lt;/h3&gt;
+&lt;p&gt;Never rely on vague mental blueprints when altering production paths. By feeding the input/output boundaries of your legacy component along with your target tech stack (e.g., migrating to React 19 with strict TypeScript flags) into an AI pipeline, you can generate a resilient sequence of entirely decoupled checkpoints.&lt;/p&gt;
+&lt;p&gt;Think of it as arranging a data processing pipeline where nodes cannot execute out of order:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;text language-text&quot;&gt;[Phase 1: Establish Sandbox] ──&amp;gt; Write comprehensive unit tests for the existing component boundaries (Freeze current inputs &amp;amp; outputs).
+[Phase 2: Decouple Side Effects] ──&amp;gt; Extract tangled business logic into stateless, pure functions and apply strict typing.
+[Phase 3: Progressive Migration] ──&amp;gt; Introduce modern hooks (e.g., swapping bloated useEffect data fetches with React 19's native `use` API).
+[Phase 4: Cleanup &amp;amp; Commit]      ──&amp;gt; Permanently purge deprecated `.bak` file footprints and close out with a semantic commit flag.
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Under this layout, refactoring stops being a high-anxiety black box and shifts into a completely &lt;strong&gt;predictable, automated pipeline&lt;/strong&gt;. If any step breaks, your previously established type boundaries and unit tests act as an instant safety net.&lt;/p&gt;
+&lt;h3 id=&quot;keepingtherefactoringflowinsideyouride&quot;&gt;💡 Keeping the Refactoring Flow Inside Your IDE&lt;/h3&gt;
+&lt;p&gt;Deep refactoring demands an extreme cognitive load. When your hands are flying across the keyboard and your mind is tracking complex variable transformations across multiple files, forcing your eyes to leave the editor to check an external documentation tab or standalone task tracker ruins your concentration.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The very second you switch app contexts, your mental cache of the codebase is wiped clean.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;To eliminate this friction, &lt;strong&gt;aicupa · Todo List&lt;/strong&gt; brings your refactoring blueprint directly inside a native &lt;strong&gt;VS Code Extension&lt;/strong&gt; pane.&lt;/p&gt;
+&lt;p&gt;As an engineer, you never have to reach for your mouse or exit your development runtime. To the right of your working files, a raw, high-contrast &lt;code&gt;TreeView&lt;/code&gt; displays your atomic refactoring checkpoints. You rewrite messy legacy code on the left, and instantly collapse or strike through completed sub-tasks on the right.&lt;/p&gt;
+&lt;p&gt;Featuring a cold, minimalist dark aesthetic, it strips away all distracting gamification and UI noise. Backed by an ultra-fast live synchronization engine, every update to your local &lt;code&gt;*.todo&lt;/code&gt; state reflects in real time across all targets, whether running on a local desktop client or a private Docker instance.&lt;/p&gt;
+&lt;p&gt;Stop blindly hacking away at ancient code bases. Let an AI deconstruct the dependency tree, and keep your execution focused exactly where it belongs—inside your editor.&lt;/p&gt;
+&lt;p&gt;👉 &lt;strong&gt;&lt;a href=&quot;https://aicupa.com/&quot;&gt;Go to aicupa.com and start tuning your personal biology like production code today.&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;</description>
+<category>blog</category>
+<pubDate>Tue, 09 Jun 2026 03:32:06 GMT</pubDate>
+</item>
+<item>
+<title>Generating japanese study plan with ai todo</title>
+<link>https://docs.aicupa.com/blog/1613233789/2920321416/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/blog/1613233789/2920321416/</guid>
+<description>&lt;h2 id=&quot;howtobreakdownyourjapanesestudyplaninto30minutetaskswithasinglescript&quot;&gt;How to Break Down Your Japanese Study Plan into 30-Minute Tasks with a Single Script&lt;/h2&gt;
+&lt;p&gt;Have you ever experienced this precise moment of frustration?&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;You enthusiastically set a massive milestone: &lt;em&gt;&quot;I will pass the JLPT N2/N1 this year!&quot;&lt;/em&gt;&lt;/li&gt;
+&lt;li&gt;Then, you open a 500-page textbook, a massive grammar guide, and an endless vocabulary list. Your mind goes completely blank.&lt;/li&gt;
+&lt;li&gt;The result: You practice the Hiragana chart (&lt;em&gt;&quot;A-I-U-E-O&quot;&lt;/em&gt;) for five days, lose momentum, and the plan dies.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The vast majority of Japanese language learners give up at the very beginning—not due to a lack of willpower, but because &lt;strong&gt;the goal is too macro and the task list is too flat for the brain to find an immediate path to execution&lt;/strong&gt;. In software architecture, we decouple monolithic systems into microservices or granular task trees. Why, then, do we dump massive, unexecutable &quot;monoliths&quot; onto our personal growth plans?&lt;/p&gt;
+&lt;p&gt;Let’s solve this like an engineer. You don't need a bloated, color-coded bullet journal or an overly complex Notion setup. All you need is a structured logic that directs an AI to instantly map your vague &quot;Pass N2&quot; ambition into an actionable, highly organized &lt;strong&gt;Task Tree&lt;/strong&gt;.&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2 id=&quot;theengineersfixanaidrivenjapanesestudytreegenerator&quot;&gt;🛠️ The Engineer's Fix: An AI-Driven Japanese Study Tree Generator&lt;/h2&gt;
+&lt;p&gt;By passing your real-world constraints into a structured Prompt or an automated agent pipeline, you can seamlessly map fuzzy learning goals into a pristine hierarchy complete with &lt;strong&gt;Priorities (P1/P2/P3)&lt;/strong&gt; and &lt;strong&gt;Time Ranges&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Here is an illustrative shape of the automation and patching logic:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;typescript language-typescript&quot;&gt;// Environment: Bun / TS / Node.js
+// Core Logic: Accepting user scenario inputs to generate a structured todo tree
+interface TodoItem {
+  content: string;
+  done: boolean;
+  priority?: 'P1' | 'P2' | 'P3';
+  timeRange?: string;
+  children?: TodoItem[];
+}
+
+async function generateJapaneseStudyTree(goal: string, dailyMinutes: number): Promise&amp;lt;TodoItem&amp;gt; {
+  // Call an LLM/AI Agent tasked as a senior language instructor &amp;amp; productivity architect
+  // It micro-targets the {goal} based on your available {dailyMinutes}
+  const aiGeneratedTree = await aiAgent.call({
+    prompt: `Break down the Japanese learning goal &quot;${goal}&quot; into a hierarchical todo tree. Daily availability: ${dailyMinutes} minutes.`,
+    responseFormat: &quot;json&quot;
+  });
+
+  return {
+    content: `🎯 JLPT Target: ${goal}`,
+    done: false,
+    children: aiGeneratedTree.children // Automatically maps P1 grammar, P2 listening, P3 passive immersion
+  };
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;When you feed a scenario like &lt;em&gt;&quot;Zero to N3 in 7 months, with only 45 minutes of free time per day&quot;&lt;/em&gt; into this flow, it doesn't return a discouraging wall of text. Instead, it patches a clean, manageable tree directly into your workspace:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;text language-text&quot;&gt;└─ 🎯 JLPT Target: Zero to N3 Plan
+   ├─ 🔴 [P1] Core Sprint: Mastering Katakana &amp;amp; Hiragana (Weeks 1-2)
+   │  ├─ ▫️ Memorize cross-references for phonetic characters 【30min】
+   │  └─ ▫️ Shadows basic vocabulary audio for pitch accent correction 【15min】
+   ├─ 🟡 [P2] Structural Backbone: Elementary Grammar Blocks (Weeks 3-8)
+   │  ├─ ▫️ Master standard predicate states (~wa ~desu) and verb conjugations
+   │  └─ ▫️ Review 20 high-frequency core vocabulary items via spaced repetition
+   └─ 🔵 [P3] Passive Immersion: Audio Exposure (Ongoing)
+      └─ ▫️ Stream NHK Easy News audio during daily commute
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The brilliance of this structural layout is that &lt;strong&gt;it completely eliminates the cognitive load the moment you sit down to study&lt;/strong&gt;. You never waste energy debating &lt;em&gt;what&lt;/em&gt; to do next. Every micro-action—like reviewing 20 words—is safely nested inside a macro-milestone. You simply follow the branches of the tree, execute, and check them off in real time.&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2 id=&quot;thehiddenpitfallsofdiytaskscripts&quot;&gt;⚠️ The Hidden Pitfalls of DIY Task Scripts&lt;/h2&gt;
+&lt;p&gt;While spinning up a local script or managing raw text files sounds great in theory, real-world deployment hits an inevitable friction point:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Sync Conflicts&lt;/strong&gt;: You tweak your &quot;long-vowel accent&quot; task on your office laptop, come home, and realize your local file state has diverged, creating a giant git or cloud sync conflict that wipes out today's vocabulary progress.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Context Switching Costs&lt;/strong&gt;: Suppose you have a 5-minute gap while waiting for a production build to compile, and you want to review a few grammar points. Having to completely switch out of your development workspace to open a browser tab or heavy note-taking app breaks your flow state. &lt;strong&gt;The second you switch contexts, your deep focus is gone.&lt;/strong&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;When you spend more time debugging your custom sync configurations and productivity scripts than actually learning your target language, your efficiency tool becomes your biggest source of friction.&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2 id=&quot;theultimatefixembedyourgoalsstraightintoyourworkflow&quot;&gt;💡 The Ultimate Fix: Embed Your Goals Straight into Your Workflow&lt;/h2&gt;
+&lt;p&gt;If you believe in this tree-based task philosophy but want to avoid spending hours maintaining custom sync scripts or dealing with conflicting files, it's time to shift to &lt;strong&gt;aicupa · Todo List&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Built specifically for developers, hackers, and deep-focus professionals, &lt;strong&gt;aicupa&lt;/strong&gt; is an &lt;strong&gt;AI-powered Todo ecosystem&lt;/strong&gt; designed to bridge the gap between thinking and executing. It takes the exact concept of &quot;one sentence to structured task tree&quot; and integrates it deeply into your everyday environment:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Built Right Inside Your IDE&lt;/strong&gt;: It runs as a native &lt;strong&gt;VS Code Extension&lt;/strong&gt;. You don't need to cycle through windows. While waiting for a terminal task or a code review, simply expand your Japanese study tree in your editor's sidebar &lt;code&gt;TreeView&lt;/code&gt;, use a quick 5 minutes to review, check it off, and instantly jump back to your code without breaking focus.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Real-Time Live Sync &amp;amp; Multi-Platform Reach&lt;/strong&gt;: Whether you manage your roadmap via the web interface (&lt;code&gt;app.aicupa.com&lt;/code&gt;), stay immersed inside native Windows or macOS desktop builds, or self-host your backend infrastructure using Docker, your underlying &lt;code&gt;*.todo&lt;/code&gt; tree structure stays unified, frictionless, and completely synchronized everywhere.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Visual Lanes &amp;amp; Intentional Ordering&lt;/strong&gt;: When your daily language milestones collide with urgent production bugs, you can unlock the built-in &lt;strong&gt;Timeline view&lt;/strong&gt;, click your tasks to chain them sequentially with arrows, and lock them in place to create a clear, linear path through a hectic day.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Stop fighting complex, manual configuration templates that you ultimately forget to open. Delegate the structural layout of your grand milestones to an AI agent, and focus entirely on climbing the tree, branch by branch.&lt;/p&gt;
+&lt;p&gt;👉 &lt;strong&gt;&lt;a href=&quot;https://aicupa.com/&quot;&gt;Go to aicupa.com and generate your first structured learning tree today.&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;</description>
+<category>blog</category>
+<pubDate>Tue, 09 Jun 2026 03:24:23 GMT</pubDate>
+</item>
+<item>
+<title>App troubleshooting guide</title>
+<link>https://docs.aicupa.com/posts/287994228/602927981/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/602927981/</guid>
+<description>&lt;h1 id=&quot;faqtroubleshooting&quot;&gt;FAQ &amp;amp; Troubleshooting&lt;/h1&gt;
+&lt;h2 id=&quot;macosinstallationlaunchissues&quot;&gt; macOS Installation &amp;amp; Launch Issues&lt;/h2&gt;
+&lt;h3 id=&quot;issueappisdamagedandcantbeopenedyoushouldmoveittothetrash&quot;&gt;Issue: &quot;App is damaged and can't be opened. You should move it to the Trash.&quot;&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Cause:&lt;/strong&gt; This is a standard macOS &lt;strong&gt;Gatekeeper&lt;/strong&gt; security warning. It occurs when an app is downloaded outside the App Store and has not been officially signed/notarized with an Apple Developer certificate.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Solutions:&lt;/strong&gt;&lt;/p&gt;
+&lt;h4 id=&quot;solution1openviafindercontextmenueasiest&quot;&gt;Solution 1: Open via Finder Context Menu (Easiest)&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;Open &lt;strong&gt;Finder&lt;/strong&gt; and locate the app (&lt;code&gt;.app&lt;/code&gt; file).&lt;/li&gt;
+&lt;li&gt;Press and hold the &lt;strong&gt;&lt;code&gt;Control&lt;/code&gt; key&lt;/strong&gt;, then &lt;strong&gt;right-click&lt;/strong&gt; the app icon.&lt;/li&gt;
+&lt;li&gt;Select &lt;strong&gt;&quot;Open&quot;&lt;/strong&gt; from the context menu.&lt;/li&gt;
+&lt;li&gt;Click &lt;strong&gt;&quot;Open&quot;&lt;/strong&gt; again in the confirmation dialog. &lt;em&gt;(You only need to do this once)&lt;/em&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h4 id=&quot;solution2clearthequarantineflagviaterminal&quot;&gt;Solution 2: Clear the Quarantine Flag via Terminal&lt;/h4&gt;
+&lt;p&gt;If the right-click method fails, macOS has locked the file. You can manually clear the restriction:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Open the &lt;strong&gt;Terminal&lt;/strong&gt; app.&lt;/li&gt;
+&lt;li&gt;Type the following command (make sure to leave a &lt;strong&gt;space&lt;/strong&gt; at the end):&lt;/li&gt;
+&lt;/ol&gt;
+&lt;pre&gt;&lt;code class=&quot;bash language-bash&quot;&gt;sudo xattr -r -d com.apple.quarantine 
+&lt;/code&gt;&lt;/pre&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Drag and drop&lt;/strong&gt; the app icon from Finder directly into the Terminal window to auto-complete the path, then press &lt;strong&gt;Enter&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Type your Mac login password (characters won't show) and press &lt;strong&gt;Enter&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Launch the app normally.&lt;/li&gt;
+&lt;/ol&gt;</description>
+<category>posts</category>
+<pubDate>Sat, 06 Jun 2026 06:10:31 GMT</pubDate>
+</item>
+<item>
+<title>Docker deploy</title>
+<link>https://docs.aicupa.com/posts/287994228/2832432038/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/2832432038/</guid>
+<description>&lt;h3 id=&quot;imageinformation&quot;&gt;Image Information&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Image Name: &lt;code&gt;saber2pr/todolist-app:master&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;method1directpulldeployment&quot;&gt;Method 1: Direct Pull Deployment&lt;/h3&gt;
+&lt;pre&gt;&lt;code class=&quot;bash language-bash&quot;&gt;docker pull saber2pr/todolist-app:master
+docker run -d -p 3000:3000 saber2pr/todolist-app:master
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;method2deploymentviadockerfile&quot;&gt;Method 2: Deployment via Dockerfile&lt;/h3&gt;
+&lt;p&gt;Create a &lt;code&gt;Dockerfile&lt;/code&gt;:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;dockerfile language-dockerfile&quot;&gt;FROM saber2pr/todolist-app:master
+EXPOSE 3000
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;access&quot;&gt;Access&lt;/h3&gt;
+&lt;p&gt;After starting, access http://localhost:3000/&lt;/p&gt;
+&lt;h3 id=&quot;webhookdatasynchronization&quot;&gt;Webhook Data Synchronization&lt;/h3&gt;
+&lt;p&gt;Once deployed, you can use a Webhook to automatically sync data to the web after editing Todo.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Open the application's &lt;strong&gt;Setting&lt;/strong&gt; page&lt;/li&gt;
+&lt;li&gt;Fill in the Webhook address bar: &lt;code&gt;http://localhost:3000/api&lt;/code&gt; (i.e., deployment address + &lt;code&gt;/api&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;After saving, when you edit Todo, the data will automatically sync to the web side&lt;/li&gt;
+&lt;/ol&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;If the deployment address is not localhost:3000, replace the Webhook address with the corresponding &lt;code&gt;http://&amp;lt;your-host&amp;gt;:&amp;lt;port&amp;gt;/api&lt;/code&gt;.&lt;/p&gt;
+&lt;/blockquote&gt;</description>
+<category>posts</category>
+<pubDate>Wed, 08 Apr 2026 11:23:26 GMT</pubDate>
+</item>
+<item>
+<title>Aiexecution</title>
+<link>https://docs.aicupa.com/posts/287994228/2025200286/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/2025200286/</guid>
+<description>&lt;h3 id=&quot;introduction&quot;&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;AI Execution allows you to delegate todo tasks to an AI agent. Click the AI button on any todo item, and the app will automatically open a terminal, send the task to your AI agent, and the agent will execute the tasks and update their status in real time.&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Let AI work on your tasks while you focus on what matters!&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;setup&quot;&gt;Setup&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;p&gt;Open &lt;strong&gt;Settings&lt;/strong&gt;, find the &lt;strong&gt;AI Command&lt;/strong&gt; field in the Advanced section&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;Enter your AI command template, use &lt;code&gt;$cmd&lt;/code&gt; as the placeholder for the task prompt. For example:&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;pre&gt;&lt;code&gt;agent --chat &quot;$cmd&quot;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;code&gt;$cmd&lt;/code&gt; will be automatically replaced with the task description when you trigger AI execution.&lt;/p&gt;
+&lt;h3 id=&quot;usage&quot;&gt;Usage&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;p&gt;After configuring the AI Command, you will see a &lt;strong&gt;robot icon&lt;/strong&gt; (🤖) next to each todo item&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;Click the robot icon on any todo item to start AI execution:&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Single task&lt;/strong&gt;: If the item has no children, the AI will execute that single task&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Task group&lt;/strong&gt;: If the item has children, the AI will execute all sub-tasks in order&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol&gt;
+&lt;li&gt;The built-in terminal will automatically open and show the AI agent working on your tasks&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&quot;whathappenswhenaiexecutes&quot;&gt;What happens when AI executes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The todo item is marked as &lt;strong&gt;focus&lt;/strong&gt; (highlighted border) to indicate it's being worked on&lt;/li&gt;
+&lt;li&gt;The AI agent receives a structured prompt containing:&lt;/li&gt;
+&lt;li&gt;The task list with each item's content and ID&lt;/li&gt;
+&lt;li&gt;The todo file path so the agent can update task status&lt;/li&gt;
+&lt;li&gt;Links and file references attached to each todo (if any)&lt;/li&gt;
+&lt;li&gt;As the AI completes each task, it updates the todo file directly&lt;/li&gt;
+&lt;li&gt;The app detects file changes and refreshes the UI automatically — you'll see tasks get checked off in real time&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;tips&quot;&gt;Tips&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;Add links for context&lt;/strong&gt;: Attach URLs (&lt;code&gt;link&lt;/code&gt;) or file paths (&lt;code&gt;fileLink&lt;/code&gt;) to your todo items. These will be included in the AI prompt, giving the agent more context about what each task involves.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;Organize with sub-tasks&lt;/strong&gt;: Break large tasks into smaller sub-tasks. Click the AI button on the parent item, and the agent will work through each child task sequentially.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;Terminal stays interactive&lt;/strong&gt;: The terminal remains open after AI execution. You can continue using it for other commands or monitor the AI's progress.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;Works with any AI agent&lt;/strong&gt;: The AI Command setting is flexible — it works with any CLI-based AI agent that accepts a text prompt (e.g. Cursor Agent, Claude CLI, custom agents).&lt;/p&gt;&lt;/li&gt;
+&lt;/ul&gt;</description>
+<category>posts</category>
+<pubDate>Wed, 25 Mar 2026 04:15:22 GMT</pubDate>
+</item>
+<item>
+<title>In github dev</title>
+<link>https://docs.aicupa.com/posts/287994228/4128846036/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/4128846036/</guid>
+<description>&lt;blockquote&gt;
+  &lt;p&gt;The current version of this plugin supports usage on &lt;a href=&quot;https://github.dev/&quot;&gt;https://github.dev/&lt;/a&gt;.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;strong&gt;Installation Steps:&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Access github.dev&lt;/strong&gt;: Navigate to your GitHub repository and press the &lt;code&gt;.&lt;/code&gt; (dot) key on your keyboard to open the web-based editor.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Open Extensions&lt;/strong&gt;: Click on the &lt;strong&gt;Extensions&lt;/strong&gt; icon in the Activity Bar on the left side (or press &lt;code&gt;Ctrl+Shift+X&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Search&lt;/strong&gt;: Type &lt;code&gt;saber2pr.todolist&lt;/code&gt; in the search bar.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Install&lt;/strong&gt;: Click the &lt;strong&gt;Install&lt;/strong&gt; button.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ready to Use&lt;/strong&gt;: Once installed, the plugin will be active and ready for use within the &lt;code&gt;github.dev&lt;/code&gt; environment.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr /&gt;
+&lt;p&gt;&lt;strong&gt;Important Notice:&lt;/strong&gt;
+When running in a web environment, this plugin generates temporary cache files (starting with a dot, usually used for backups). To keep your repository clean, we highly recommend adding these patterns to your &lt;code&gt;.gitignore&lt;/code&gt; file.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Configuration Example:&lt;/strong&gt;
+Add the following to your &lt;code&gt;.gitignore&lt;/code&gt;:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;text language-text&quot;&gt;# Plugin temporary cache/backup files
+.todolist*
+&lt;/code&gt;&lt;/pre&gt;</description>
+<category>posts</category>
+<pubDate>Sun, 04 Jan 2026 04:10:15 GMT</pubDate>
+</item>
+<item>
+<title>Generate htmltable</title>
+<link>https://docs.aicupa.com/posts/287994228/1490081406/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/1490081406/</guid>
+<description>&lt;h3 id=&quot;introduction&quot;&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;The current function can export to-do items into html table format.&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Generate table in HTML !&lt;/p&gt;
+  &lt;p&gt;Supported by 0.2.84 or above&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;ol&gt;
+&lt;li&gt;Open your to-do list and select Settings -&amp;gt; Create Md,&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src=&quot;https://saber2pr.top/MyWeb/resource/image/todopro-md-1.png&quot; alt=&quot;todopro-md-1&quot; /&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Select OK and a markdown document will be generated. If you select HTML Format, an html table will be generated.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src=&quot;https://saber2pr.top/MyWeb/resource/image/todolistpro-table-html-0.png&quot; alt=&quot;todopro-md-1&quot; /&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Checkout HTML Table!&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src=&quot;https://saber2pr.top/MyWeb/resource/image/todolistpro-table-html.png&quot; alt=&quot;todopro-md-1&quot; /&gt;&lt;/p&gt;</description>
+<category>posts</category>
+<pubDate>Thu, 21 Mar 2024 14:38:04 GMT</pubDate>
+</item>
+<item>
+<title>Cloud sync</title>
+<link>https://docs.aicupa.com/posts/287994228/1638689331/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/1638689331/</guid>
+<description>&lt;h3 id=&quot;supportedplatforms&quot;&gt;Supported Platforms&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Web App&lt;/th&gt;
+&lt;th&gt;Desktop App&lt;/th&gt;
+&lt;th&gt;VS Code Extension&lt;/th&gt;
+&lt;th&gt;github.dev&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&quot;introduction&quot;&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;Cloud Sync lets you save your todo data to the cloud and access it from any device. Your tasks stay in sync whether you're on your desktop, laptop, or using the web app.&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Access your tasks from anywhere!&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;howtoenable&quot;&gt;How to Enable&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;p&gt;Open the app and click &lt;strong&gt;Sign In&lt;/strong&gt; to create an account or log in.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;Once signed in, your data will start syncing to the cloud automatically.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;Sign in on another device with the same account, and your tasks will be there.&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&quot;whatgetssynced&quot;&gt;What Gets Synced&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;All your &lt;code&gt;.todo&lt;/code&gt; files and their contents&lt;/li&gt;
+&lt;li&gt;Your app settings and preferences&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;howitworks&quot;&gt;How It Works&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Changes are saved to the cloud automatically after each edit (with a short delay to batch rapid edits).&lt;/li&gt;
+&lt;li&gt;When you open the app on a new device, your latest data is pulled from the cloud.&lt;/li&gt;
+&lt;li&gt;Each file is synced independently, so even large todo collections stay fast.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;tips&quot;&gt;Tips&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Make sure you're signed in to see the sync icon in the toolbar.&lt;/li&gt;
+&lt;li&gt;Cloud sync works on the &lt;strong&gt;Web App&lt;/strong&gt;, &lt;strong&gt;Desktop App&lt;/strong&gt;, and &lt;strong&gt;VS Code Extension&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Your data is stored securely and is only accessible with your account.&lt;/li&gt;
+&lt;li&gt;There is a file size limit of 1 MB per &lt;code&gt;.todo&lt;/code&gt; file for cloud sync.&lt;/li&gt;
+&lt;/ul&gt;</description>
+<category>posts</category>
+<pubDate>Thu, 21 Mar 2024 14:31:54 GMT</pubDate>
+</item>
+<item>
+<title>Author words</title>
+<link>https://docs.aicupa.com/posts/1949634023/2414495387/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/1949634023/2414495387/</guid>
+<description>&lt;ol&gt;
+&lt;li&gt;&lt;p&gt;The UI and functional design of this software come from my daily working habits, which is equivalent to the program implementation of my working mode. With the increase of user feedback, many people's improvements have been absorbed and implemented.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;I like to use vscode to work very much. I am also a J-type personality, so using to-do list is my absolute need.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;I like things that are simple and practical.&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;</description>
+<category>posts</category>
+<pubDate>Sat, 16 Mar 2024 03:53:10 GMT</pubDate>
+</item>
+<item>
+<title>Background image</title>
+<link>https://docs.aicupa.com/posts/287994228/680425711/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/680425711/</guid>
+<description>&lt;h3 id=&quot;introduction&quot;&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;This function allows you to set the background image of the todolist to decorate.&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Supported by v0.2.86 or above&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/saber2pr/MyWeb@master/resource/image/todopro-bg.png&quot; alt=&quot;loading&quot; /&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Click the Settings as bottom bar, then expand the advanced options to see.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Vscode extension currently only works with remote images, local images are enabled in the desktop version&lt;/p&gt;
+&lt;/blockquote&gt;</description>
+<category>posts</category>
+<pubDate>Wed, 13 Mar 2024 07:39:39 GMT</pubDate>
+</item>
+<item>
+<title>Auto sort</title>
+<link>https://docs.aicupa.com/posts/287994228/1707528157/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/1707528157/</guid>
+<description>&lt;h3 id=&quot;introduction&quot;&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;This function is used to quickly sort your todolist according to priority.&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Automatically sort your to-do list！&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;ol&gt;
+&lt;li&gt;Set priority for each to-do item&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src=&quot;https://saber2pr.top/MyWeb/resource/image/todopro-sort-1.png&quot; alt=&quot;todopro-sort-1&quot; /&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Click the toolbar below, View -&amp;gt; Sort, click the Sort button, and you will see the to-do items organized&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src=&quot;https://saber2pr.top/MyWeb/resource/image/todopro-sort-2.png&quot; alt=&quot;todopro-sort-2&quot; /&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;You can turn on automatic sorting in the settings so that it will be automatically sorted after each edit.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src=&quot;https://saber2pr.top/MyWeb/resource/image/todopro-sort-3.png&quot; alt=&quot;todopro-sort-3&quot; /&gt;&lt;/p&gt;</description>
+<category>posts</category>
+<pubDate>Tue, 05 Mar 2024 06:35:53 GMT</pubDate>
+</item>
+<item>
+<title>Generate markdown</title>
+<link>https://docs.aicupa.com/posts/287994228/2693304080/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/2693304080/</guid>
+<description>&lt;h3 id=&quot;introduction&quot;&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;This function is used to generate a readable text or article from your to-do list and save it somewhere else.&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Generate article!&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;ol&gt;
+&lt;li&gt;Open your to-do list and select Settings -&amp;gt; Create Md,&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src=&quot;https://saber2pr.top/MyWeb/resource/image/todopro-md-1.png&quot; alt=&quot;todopro-md-1&quot; /&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Select OK and a markdown document will be generated. If you select wiki, an article with a title will be generated.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src=&quot;https://saber2pr.top/MyWeb/resource/image/todopro-md-2.png&quot; alt=&quot;todopro-md-2&quot; /&gt;&lt;/p&gt;</description>
+<category>posts</category>
+<pubDate>Tue, 05 Mar 2024 06:35:53 GMT</pubDate>
+</item>
+<item>
+<title>Search</title>
+<link>https://docs.aicupa.com/posts/287994228/3009207953/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/3009207953/</guid>
+<description>&lt;h3 id=&quot;supportedplatforms&quot;&gt;Supported Platforms&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Web App&lt;/th&gt;
+&lt;th&gt;Desktop App&lt;/th&gt;
+&lt;th&gt;VS Code Extension&lt;/th&gt;
+&lt;th&gt;github.dev&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;td&gt;✅&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&quot;introduction&quot;&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;The Search feature lets you quickly find tasks across all your &lt;code&gt;.todo&lt;/code&gt; files in a directory. If you have many files, this is the fastest way to locate a specific task.&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Find any task instantly!&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;howtouse&quot;&gt;How to Use&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;p&gt;Open the &lt;strong&gt;Search&lt;/strong&gt; page from the toolbar or navigation menu.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;Type a keyword in the search bar and press &lt;strong&gt;Enter&lt;/strong&gt;.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;The app will scan all &lt;code&gt;.todo&lt;/code&gt; files in your current directory (up to 10 levels deep) and show matching results.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;Each result shows the file path and matched content. Click on a result to open that file directly.&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&quot;tips&quot;&gt;Tips&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Search works across &lt;strong&gt;all&lt;/strong&gt; &lt;code&gt;.todo&lt;/code&gt; files in your workspace, not just the currently open file.&lt;/li&gt;
+&lt;li&gt;Use specific keywords for more accurate results — e.g., search for &quot;meeting&quot; instead of &quot;work&quot;.&lt;/li&gt;
+&lt;li&gt;The result count is displayed at the top so you know how many matches were found.&lt;/li&gt;
+&lt;/ul&gt;</description>
+<category>posts</category>
+<pubDate>Tue, 05 Mar 2024 06:35:53 GMT</pubDate>
+</item>
+<item>
+<title>Advance copy</title>
+<link>https://docs.aicupa.com/posts/287994228/4081234018/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/4081234018/</guid>
+<description>&lt;h3 id=&quot;introduction&quot;&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;This function is used to quickly copy content from an article or notepad and quickly generate to-do items on the todolist.&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Quickly create multiple to-do items！&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;ol&gt;
+&lt;li&gt;Copy content from other text file.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src=&quot;https://saber2pr.top/MyWeb/resource/image/todopro-copy-1.png&quot; alt=&quot;todopro-copy-1&quot; /&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;In the todolist, select a to-do item as the parent node, press ctrl+v or right-click to paste&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src=&quot;https://saber2pr.top/MyWeb/resource/image/todopro-copy-2.png&quot; alt=&quot;todopro-copy-2&quot; /&gt;&lt;/p&gt;</description>
+<category>posts</category>
+<pubDate>Tue, 05 Mar 2024 06:35:53 GMT</pubDate>
+</item>
+<item>
+<title>Desktop app</title>
+<link>https://docs.aicupa.com/posts/287994228/667772353/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/287994228/667772353/</guid>
+<description>&lt;h3 id=&quot;introduction&quot;&gt;Introduction&lt;/h3&gt;
+&lt;p&gt;The desktop version of the App needs to be purchased to upgrade to the Pro version.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/saber2pr/MyWeb@master/resource/image/todolist-pro.webp&quot; alt=&quot;loading&quot; /&gt;&lt;/p&gt;
+&lt;h2 id=&quot;download&quot;&gt;Download&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/Saber2pr/vsc-ext-todolist/releases/download/mac-v0.2.227/Todolist-mac-v0.2.227.tar.gz&quot;&gt;MacOS Desktop App - v0.2.227&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a&gt;Windows Desktop App - v0.2.227&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/Saber2pr/vsc-ext-todolist/releases?q=v0.2.227&amp;amp;expanded=true&quot;&gt;Release History&lt;/a&gt;&lt;/p&gt;</description>
+<category>posts</category>
+<pubDate>Tue, 05 Mar 2024 06:35:53 GMT</pubDate>
+</item>
+<item>
+<title>Features</title>
+<link>https://docs.aicupa.com/posts/1949634023/1186381381/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/1949634023/1186381381/</guid>
+<description>&lt;blockquote&gt;
+  &lt;p&gt;The following features are expected to be updated in the next version&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;2024316&quot;&gt;2024.3.16&lt;/h3&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;Here’s a thought about cloud storage&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;ol&gt;
+&lt;li&gt;The backup function provided by Todolist Tree currently encrypts and saves data in the user directory of your local computer and does not upload cloud backup. Is the cloud backup function a useful feature? Uploading user todolist to the server will involve privacy and security issues. We will seriously consider whether it is necessary to support cloud storage.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;If you have any good suggestions, please discuss them on Github ~&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/Saber2pr/vsc-ext-todolist&quot;&gt;vsc-ext-todolist&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&quot;2024312&quot;&gt;2024.3.12&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;It is planned to support theme expansion, background images, label packs, and a theme store for download in the next version.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&quot;2024311&quot;&gt;2024.3.11&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Backup Data: The backup function has been released, you can view the historical version of the current todolist, and it can be accurate to the minute and second. Every edit you make will be recorded as a version, and you can view and safely roll back to the historical version at will. (This feature is only available to pro user)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr /&gt;
+&lt;h3 id=&quot;plan&quot;&gt;Plan&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;New feature: Support scheduled reminders&lt;/li&gt;
+&lt;li&gt;New feature: Support custom plug-in management, define rendering scripts with matching file suffixes&lt;/li&gt;
+&lt;li&gt;BUG repair: The new window executes the automated script, and there is a chance of crashing.&lt;/li&gt;
+&lt;li&gt;There is a chance that the clipboard will fail&lt;/li&gt;
+&lt;li&gt;New feature: multi-window opening supports opening folders&lt;/li&gt;
+&lt;li&gt;New feature: The bottom bar supports expanded customization and can be associated with scripts&lt;/li&gt;
+&lt;li&gt;Settings&amp;gt;Script, change to &quot;Trigger on save&quot;&lt;/li&gt;
+&lt;li&gt;New feature: Scheduling Gantt view&lt;/li&gt;
+&lt;li&gt;Month Day&lt;/li&gt;
+&lt;li&gt;New feature: formatted paste md&lt;/li&gt;
+&lt;li&gt;Optimization: shortcut key optimization&lt;/li&gt;
+&lt;li&gt;New feature: tag import and export&lt;/li&gt;
+&lt;li&gt;New feature: todo template, new todo and md files support template selection&lt;/li&gt;
+&lt;li&gt;Add preview display and hide in the bottom bar of md type&lt;/li&gt;
+&lt;li&gt;Version check update function&lt;/li&gt;
+&lt;li&gt;animation&lt;/li&gt;
+&lt;li&gt;New feature: Cloud storage version&lt;/li&gt;
+&lt;li&gt;New feature: Cloud storage backup&lt;/li&gt;
+&lt;/ul&gt;</description>
+<category>posts</category>
+<pubDate>Sat, 02 Mar 2024 13:39:11 GMT</pubDate>
+</item>
+<item>
+<title>Privacy policy</title>
+<link>https://docs.aicupa.com/posts/1949634023/886977854/?from=rss</link>
+<guid isPermaLink="true">https://docs.aicupa.com/posts/1949634023/886977854/</guid>
+<description>&lt;p&gt;&lt;strong&gt;Privacy Policy&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;built the Todolist TreeView app as a Commercial app. This SERVICE is provided by and is intended for use as is.&lt;/p&gt;
+&lt;p&gt;This page is used to inform visitors regarding my policies with the collection, use, and disclosure of Personal Information if anyone decided to use my Service.&lt;/p&gt;
+&lt;p&gt;If you choose to use my Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that I collect is used for providing and improving the Service. I will not use or share your information with anyone except as described in this Privacy Policy.&lt;/p&gt;
+&lt;p&gt;The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which are accessible at Todolist TreeView unless otherwise defined in this Privacy Policy.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Information Collection and Use&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information. The information that I request will be retained on your device and is not collected by me in any way.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Log Data&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;I want to inform you that whenever you use my Service, in a case of an error in the app I collect data and information (through third-party products) on your phone called Log Data. This Log Data may include information such as your device Internet Protocol (“IP”) address, device name, operating system version, the configuration of the app when utilizing my Service, the time and date of your use of the Service, and other statistics.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Cookies&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's internal memory.&lt;/p&gt;
+&lt;p&gt;This Service does not use these “cookies” explicitly. However, the app may use third-party code and libraries that use “cookies” to collect information and improve their services. You have the option to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Service Providers&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;I may employ third-party companies and individuals due to the following reasons:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;To facilitate our Service;&lt;/li&gt;
+&lt;li&gt;To provide the Service on our behalf;&lt;/li&gt;
+&lt;li&gt;To perform Service-related services; or&lt;/li&gt;
+&lt;li&gt;To assist us in analyzing how our Service is used.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;I want to inform users of this Service that these third parties have access to their Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated not to disclose or use the information for any other purpose.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Security&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;I value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and I cannot guarantee its absolute security.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Links to Other Sites&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by me. Therefore, I strongly advise you to review the Privacy Policy of these websites. I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Children’s Privacy&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;I do not knowingly collect personally identifiable information from children. I encourage all children to never submit any personally identifiable information through the Application and/or Services. I encourage parents and legal guardians to monitor their children's Internet usage and to help enforce this Policy by instructing their children never to provide personally identifiable information through the Application and/or Services without their permission. If you have reason to believe that a child has provided personally identifiable information to us through the Application and/or Services, please contact us. You must also be at least 16 years of age to consent to the processing of your personally identifiable information in your country (in some countries we may allow your parent or guardian to do so on your behalf).&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Changes to This Privacy Policy&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this page.&lt;/p&gt;
+&lt;p&gt;This policy is effective as of 2023-08-31&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Contact Us&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;If you have any questions or suggestions about my Privacy Policy, do not hesitate to contact me at saber2pr@gmail.com.&lt;/p&gt;</description>
+<category>posts</category>
+<pubDate>Thu, 31 Aug 2023 14:40:53 GMT</pubDate>
+</item>
+</channel>
+</rss>
